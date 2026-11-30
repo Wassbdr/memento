@@ -214,3 +214,18 @@ __marimo__/
 .claude
 .cursor
 .streamlit/secrets.toml
+
+# Local artefacts
+.github/agents/
+AGENTS.md
+CLAUDE.md
+STATUS.md
+PROGRESS.md
+TODO.md
+.memento/
+models/
+data/bench/
+bench/cache/
+*.onnx
+*.enc
+showcase/run/tmp/
