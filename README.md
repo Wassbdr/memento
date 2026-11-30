@@ -1,6 +1,6 @@
 # Memento
 
-Assistant vocal local, sans écran ni bouton, qui répond aux questions d'une personne atteinte d'Alzheimer à partir de son propre graphe de souvenirs (proches, lieux, routines, événements datés) — pour les aidants, les familles et les équipes qui construisent des aides cognitives.
+Assistant vocal local, sans écran ni bouton, qui répond aux questions d'une personne atteinte d'Alzheimer à partir de son propre graphe de souvenirs (proches, lieux, routines, événements datés). Pour les aidants, les familles et les équipes qui construisent des aides cognitives.
 
 ![Démo : question parlée, souvenirs retrouvés dans le graphe, réponse parlée](showcase/demo.gif)
 

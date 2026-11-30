@@ -26,6 +26,7 @@ memory-backends = [
 [dependency-groups]
 dev = [
     "pytest>=8.4.0",
+    "ruff==0.14.6",
 ]
 
 [tool.uv.sources]
@@ -41,6 +42,18 @@ explicit = true
 pythonpath = ["src"]
 testpaths = ["tests"]
 markers = ["stack: needs the docker compose stack (Neo4j, ChromaDB, Ollama)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
 
 [build-system]
 requires = ["hatchling"]

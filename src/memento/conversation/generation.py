@@ -5,7 +5,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Protocol
 
-
 DEFAULT_MINISTRAL_MODEL_NAME = "Ministral 3 8B"
 SUPPORTED_CONVERSATION_ROLES = ("system", "user", "assistant")
 

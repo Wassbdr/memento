@@ -1,5 +1,6 @@
 from datetime import datetime
 
+from memory_fixtures import build_snapshot
 import pytest
 
 from memento import (
@@ -10,8 +11,6 @@ from memento import (
     EmotionalState,
     MemorySyncEngine,
 )
-
-from memory_fixtures import build_snapshot
 
 
 class FakeConversationBackend:

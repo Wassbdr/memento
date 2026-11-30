@@ -18,8 +18,8 @@ import wave
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
+import matplotlib.pyplot as plt  # noqa: E402
 
 W, H, DPI = 12.8, 7.2, 100
 BG = "#0f172a"
@@ -98,7 +98,7 @@ def _frame(path: Path, run: dict, turn: dict | None, phase: str, index: int) -> 
                    fontsize=10, color=MUTED)
         panel.text(0.05, 0.84, _wrap(f"« {turn['transcript']} »"), fontsize=13, color=FG, va="top")
         if phase == "answer":
-            panel.text(0.05, 0.62, f"Souvenirs retrouvés (Neo4j + ChromaDB) :", fontsize=10, color=MUTED)
+            panel.text(0.05, 0.62, "Souvenirs retrouvés (Neo4j + ChromaDB) :", fontsize=10, color=MUTED)
             names = ", ".join(r["name"] for r in turn["retrieved"])
             panel.text(0.05, 0.6, _wrap(names, 50), fontsize=10.5, color=ACCENT, va="top")
             panel.text(0.05, 0.46, f"Réponse ({run['llm_short']}) puis voix Qwen3-TTS :", fontsize=10, color=MUTED)

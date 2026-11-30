@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from importlib import import_module
 import hashlib
+from importlib import import_module
 import json
 import os
 from pathlib import Path
@@ -36,7 +36,6 @@ from memento.conversation import (
 )
 from memento.memory import MemorySyncEngine, PatientMemorySnapshot
 from memento.runtime.bootstrap import snapshot_from_dict
-
 
 DEFAULT_SNAPSHOT_JSON = json.dumps(
     {

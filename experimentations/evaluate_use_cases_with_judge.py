@@ -32,7 +32,6 @@ from memento.conversation import (
 from memento.memory import MemorySyncEngine, PatientMemorySnapshot
 from memento.runtime.bootstrap import snapshot_from_dict
 
-
 DEFAULT_USE_CASES_FILE = "experimentations/memento_use_cases.json"
 DEFAULT_POC_CASES_FILE = "experimentations/poc_test_cases.json"
 DEFAULT_RESULTS_JSONL = "experimentations/use_case_eval_results.jsonl"
@@ -724,7 +723,7 @@ def _parse_judge_payload(raw_text: str) -> dict[str, Any]:
         start = raw_text.find("{")
         end = raw_text.rfind("}")
         if start < 0 or end < start:
-            raise ValueError("judge output is not valid JSON")
+            raise ValueError("judge output is not valid JSON") from None
         parsed = json.loads(raw_text[start : end + 1])
     if not isinstance(parsed, dict):
         raise ValueError("judge output must be a JSON object")
