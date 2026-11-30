@@ -29,7 +29,7 @@ jobs:
         run: |
           uv venv
           uv pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cpu
-          uv pip install --no-sources -e ".[memory-backends]" pytest
+          uv pip install --no-sources -e ".[memory-backends,vision,bridge]" pytest
       - name: Unit tests
         run: .venv/bin/python -m pytest -q
 
@@ -45,6 +45,6 @@ jobs:
       - run: |
           uv venv
           uv pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cpu
-          uv pip install --no-sources -e ".[memory-backends]" pytest
+          uv pip install --no-sources -e ".[memory-backends,vision,bridge]" pytest
       - run: docker compose up -d && docker compose exec -T ollama ollama pull qwen2.5:0.5b
       - run: MEMENTO_STACK_TESTS=1 .venv/bin/python -m pytest -m stack -q
