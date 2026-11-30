@@ -18,8 +18,17 @@ os.environ["ANONYMIZED_TELEMETRY"] = "False"
 
 
 class Mem0:
+    """Mem0 on the same local LLM and the same MiniLM embeddings.
+
+    With `infer=True` Mem0 asks the LLM to extract facts before storing them. qwen2.5:1.5b returned no
+    usable extraction (0 memories for the 40 documents of heldout-patient-00), so the reference stores
+    each document as is (`infer=False`, Mem0's documented raw mode) and uses Mem0's own search.
+    Set MEM0_INFER=1 to run the extraction mode.
+    """
+
     name = "mem0"
     top_k = 5
+    infer = os.environ.get("MEM0_INFER") == "1"
 
     def prepare(self, case) -> None:
         from mem0 import Memory
@@ -27,7 +36,6 @@ class Mem0:
         run = sys.modules.get("run") or sys.modules["__main__"]
         self._run = run
         self._dir = tempfile.mkdtemp(prefix="mem0-")
-        os.environ.setdefault("MEM0_TELEMETRY", "False")
         self._memory = Memory.from_config({
             "llm": {"provider": "ollama", "config": {"model": run.MODEL, "temperature": 0.0, "max_tokens": 400, "ollama_base_url": run.OLLAMA}},
             "embedder": {"provider": "huggingface", "config": {"model": "sentence-transformers/all-MiniLM-L6-v2", "embedding_dims": 384}},
@@ -38,11 +46,11 @@ class Mem0:
         self.stored = 0
         for text in run.documents(case):
             try:
-                result = self._memory.add(text, user_id=self._user)
+                result = self._memory.add(text, user_id=self._user, infer=self.infer)
                 self.stored += len(result.get("results", []))
             except Exception as error:  # a malformed extraction from the small LLM must not stop the run
                 print(f"mem0 add failed: {error}", flush=True)
-        print(f"mem0 {case.snapshot.patient.patient_id}: {self.stored} memories extracted", flush=True)
+        print(f"mem0 {case.snapshot.patient.patient_id}: {self.stored} memories stored", flush=True)
         self._today = run.today_line(case)
 
     def answer(self, case, question: str) -> str:
