@@ -1,0 +1,256 @@
+{
+  "machine": "Intel(R) Xeon(R) Processor, 8 vCPU, no GPU",
+  "stt": "faster-whisper small int8",
+  "llm": "qwen2.5:1.5b",
+  "questions": 12,
+  "repeats": 3,
+  "end_of_speech_silence_seconds": 0.45,
+  "stt_seconds": {
+    "median": 0.324,
+    "ci95": [
+      0.308,
+      0.35
+    ],
+    "p90": 0.386,
+    "n": 36
+  },
+  "answer_seconds": {
+    "median": 0.83,
+    "ci95": [
+      0.61,
+      1.027
+    ],
+    "p90": 1.534,
+    "n": 36
+  },
+  "voices": {
+    "kokoro": {
+      "tts_first_sentence_seconds": {
+        "median": 0.658,
+        "ci95": [
+          0.534,
+          0.779
+        ],
+        "p90": 1.253,
+        "n": 36
+      },
+      "first_audio_seconds": {
+        "median": 1.718,
+        "ci95": [
+          1.542,
+          1.924
+        ],
+        "p90": 3.202,
+        "n": 36
+      },
+      "round_trip_seconds": {
+        "median": 1.718,
+        "ci95": [
+          1.542,
+          1.924
+        ],
+        "p90": 3.202,
+        "n": 36
+      },
+      "real_time_factor": 0.304
+    },
+    "piper": {
+      "tts_first_sentence_seconds": {
+        "median": 0.094,
+        "ci95": [
+          0.083,
+          0.118
+        ],
+        "p90": 0.206,
+        "n": 36
+      },
+      "first_audio_seconds": {
+        "median": 1.241,
+        "ci95": [
+          0.975,
+          1.518
+        ],
+        "p90": 2.026,
+        "n": 36
+      },
+      "round_trip_seconds": {
+        "median": 1.241,
+        "ci95": [
+          0.975,
+          1.518
+        ],
+        "p90": 2.026,
+        "n": 36
+      },
+      "real_time_factor": 0.047
+    }
+  },
+  "streaming_stt": [
+    {
+      "question": "Qui vient déjeuner dimanche ?",
+      "partials": [
+        "Qui vient des jeunesse ?"
+      ],
+      "final": "Qui vient des jeunais dimanche ?",
+      "decode_seconds_total": 3.545,
+      "audio_seconds": 1.63
+    },
+    {
+      "question": "Comment s'appelle mon petit-fils ?",
+      "partials": [
+        "Comment s'appelle mon petit..."
+      ],
+      "final": "Comment s'appelle mon petit-fils?",
+      "decode_seconds_total": 0.773,
+      "audio_seconds": 1.72
+    },
+    {
+      "question": "Qu'est-ce qu'on a fait pour mon anniversaire ?",
+      "partials": [
+        "Qu'est-ce qu'on a fait pour mon ami ?"
+      ],
+      "final": "Qu'est-ce qu'on a fait pour mon anniversaire ?",
+      "decode_seconds_total": 0.903,
+      "audio_seconds": 1.89
+    },
+    {
+      "question": "Qui ai-je vu ce matin ?",
+      "partials": [
+        "Qui est-je visse ma..."
+      ],
+      "final": "Qui est-je vu ce matin ?",
+      "decode_seconds_total": 2.215,
+      "audio_seconds": 1.39
+    }
+  ],
+  "rows": [
+    {
+      "question": "Qui vient déjeuner dimanche ?",
+      "heard": "Qui vient déjeuner dimanche?",
+      "answer": "Sylvie vient déjeuner dimanche.",
+      "abstained": false,
+      "question_seconds": 1.625,
+      "stt": 0.333,
+      "answer_stage": 0.934
+    },
+    {
+      "question": "Comment s'appelle mon petit-fils ?",
+      "heard": "Comment s'appelle mon petit-fils?",
+      "answer": "Hugo Garnier.",
+      "abstained": false,
+      "question_seconds": 1.718,
+      "stt": 0.35,
+      "answer_stage": 0.82
+    },
+    {
+      "question": "Qu'est-ce qu'on a fait pour mon anniversaire ?",
+      "heard": "Qu'est-ce qu'on a fait pour mon anniversaire ?",
+      "answer": "On a fêté les quatre-vingts ans de Paulette à La Guinguette du Lac, avec des amis et famille.",
+      "abstained": false,
+      "question_seconds": 1.892,
+      "stt": 0.384,
+      "answer_stage": 2.251
+    },
+    {
+      "question": "Qui ai-je vu ce matin ?",
+      "heard": "Qui est-je vu ce matin ?",
+      "answer": "Ce matin, vous avez vu Hugo Garnier, votre petit-fils et Sylvie Garnier, votre fille.",
+      "abstained": false,
+      "question_seconds": 1.393,
+      "stt": 0.417,
+      "answer_stage": 0.0
+    },
+    {
+      "question": "Où sont mes clés ?",
+      "heard": "Où sont mes clés?",
+      "answer": "Vos clés sont dans le salon.",
+      "abstained": false,
+      "question_seconds": 1.08,
+      "stt": 0.276,
+      "answer_stage": 0.782
+    },
+    {
+      "question": "Où est mon pilulier ?",
+      "heard": "Où est mon pilulier ?",
+      "answer": "Votre pilulier bleu se trouve dans la cuisine.",
+      "abstained": false,
+      "question_seconds": 1.254,
+      "stt": 0.369,
+      "answer_stage": 1.221
+    },
+    {
+      "question": "Qui est ma voisine ?",
+      "heard": "Qui est ma voisine ?",
+      "answer": "Monique Perrin.",
+      "abstained": false,
+      "question_seconds": 1.219,
+      "stt": 0.274,
+      "answer_stage": 0.487
+    },
+    {
+      "question": "Où est-ce que j'habite ?",
+      "heard": "Où est-ce que j'habite?",
+      "answer": "Je habite rue des Tilleuls, à Saint-Aubin-les-Prés.",
+      "abstained": false,
+      "question_seconds": 1.358,
+      "stt": 0.321,
+      "answer_stage": 1.581
+    },
+    {
+      "question": "Qui est mon aide à domicile ?",
+      "heard": "Qui est mon aide à domicile?",
+      "answer": "Fatou Diallo est votre aide à domicile.",
+      "abstained": false,
+      "question_seconds": 1.463,
+      "stt": 0.314,
+      "answer_stage": 0.841
+    },
+    {
+      "question": "Où est mon parapluie ?",
+      "heard": "Où est mon parapluie ?",
+      "answer": "Je ne sais pas, je n'ai pas cette information en mémoire.",
+      "abstained": true,
+      "question_seconds": 1.242,
+      "stt": 0.416,
+      "answer_stage": 0.0
+    },
+    {
+      "question": "Qui ai-je vu hier soir ?",
+      "heard": "Qui est-je vu hier soir ?",
+      "answer": "Je ne sais pas, je n'ai pas cette information en mémoire.",
+      "abstained": true,
+      "question_seconds": 1.393,
+      "stt": 0.388,
+      "answer_stage": 0.0
+    },
+    {
+      "question": "Comment s'appelle ma fille ?",
+      "heard": "Comment s'appelle ma fille ?",
+      "answer": "Sylvie Garnier.",
+      "abstained": false,
+      "question_seconds": 1.498,
+      "stt": 0.364,
+      "answer_stage": 0.971
+    }
+  ],
+  "utmos22_strong": {
+    "kokoro": {
+      "median": 3.496,
+      "ci95": [
+        3.398,
+        3.644
+      ],
+      "p90": 3.817,
+      "n": 12
+    },
+    "piper": {
+      "median": 3.707,
+      "ci95": [
+        3.382,
+        3.892
+      ],
+      "p90": 3.919,
+      "n": 12
+    }
+  }
+}

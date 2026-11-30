@@ -1,0 +1,1665 @@
+{
+  "dataset": "LFW funneled (evaluation only, downloaded at run time)",
+  "seed": 20261130,
+  "protocol": {
+    "enrolled_per_trial": 8,
+    "enrolment_photos": 4,
+    "trials": 200,
+    "dev_identities": 108,
+    "heldout_identities": 109,
+    "single_image_strangers_per_split": 1200,
+    "ci": "95% percentile bootstrap over trials"
+  },
+  "pipelines": {
+    "memento": {
+      "pipeline": "memento",
+      "scorer": "max+centroid",
+      "margin": 0.05,
+      "ms_per_image": 88.3473620000359,
+      "licence": "YuNet MIT, SFace Apache-2.0 (OpenCV Zoo)",
+      "operating_threshold": 0.42218342423439026,
+      "dev": {
+        "clean": {
+          "rank1": 1.0,
+          "rank1_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_far_1e-3": 0.9987967419474268,
+          "tar_at_far_1e-3_ci": [
+            0.9981475082030195,
+            0.9993554477925184
+          ],
+          "tar_at_operating": 0.9997223250647909,
+          "tar_at_operating_ci": [
+            0.9993522030616034,
+            1.0
+          ],
+          "false_identification_at_operating": 0.0019828896169487653,
+          "false_identification_at_operating_ci": [
+            0.0018091922713892145,
+            0.0021961881911651787
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "motion_blur": {
+          "rank1": 0.9967604590892262,
+          "rank1_ci": [
+            0.995795260304197,
+            0.9978809450433682
+          ],
+          "tar_at_far_1e-3": 0.9371529063309886,
+          "tar_at_far_1e-3_ci": [
+            0.9326638021451868,
+            0.9421248999628806
+          ],
+          "tar_at_operating": 0.9323398741206961,
+          "tar_at_operating_ci": [
+            0.9278696265137323,
+            0.9369965933551742
+          ],
+          "false_identification_at_operating": 0.0008146755790564695,
+          "false_identification_at_operating_ci": [
+            0.0007213007098334656,
+            0.000925749475210018
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "low_light": {
+          "rank1": 0.9192891521658645,
+          "rank1_ci": [
+            0.9149633867859492,
+            0.9232825720324463
+          ],
+          "tar_at_far_1e-3": 0.7790633098852277,
+          "tar_at_far_1e-3_ci": [
+            0.7720402953153976,
+            0.7869959905845823
+          ],
+          "tar_at_operating": 0.7442613846723436,
+          "tar_at_operating_ci": [
+            0.7365087768180553,
+            0.7522808879107191
+          ],
+          "false_identification_at_operating": 0.00024593979745100966,
+          "false_identification_at_operating_ci": [
+            0.00019544948005855754,
+            0.00029644055592957383
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "distance": {
+          "rank1": 0.9975009255831173,
+          "rank1_ci": [
+            0.9966700962638235,
+            0.998389759089607
+          ],
+          "tar_at_far_1e-3": 0.9509440947797112,
+          "tar_at_far_1e-3_ci": [
+            0.946877509902692,
+            0.9555471726795238
+          ],
+          "tar_at_operating": 0.9465012958163643,
+          "tar_at_operating_ci": [
+            0.9423641044055391,
+            0.9506221697836713
+          ],
+          "false_identification_at_operating": 0.000761974193888396,
+          "false_identification_at_operating_ci": [
+            0.0006750975084873062,
+            0.0008541686065583842
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "occlusion": {
+          "rank1": 0.9972232506479082,
+          "rank1_ci": [
+            0.996229674912929,
+            0.998063199537597
+          ],
+          "tar_at_far_1e-3": 0.9688078489448353,
+          "tar_at_far_1e-3_ci": [
+            0.9652217492680556,
+            0.972621335391555
+          ],
+          "tar_at_operating": 0.9672343576453165,
+          "tar_at_operating_ci": [
+            0.9642841341742424,
+            0.9705255720820517
+          ],
+          "false_identification_at_operating": 0.0008563975089811944,
+          "false_identification_at_operating_ci": [
+            0.0007408425346491352,
+            0.0009848477606597104
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "side_view": {
+          "rank1": 1.0,
+          "rank1_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_far_1e-3": 1.0,
+          "tar_at_far_1e-3_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_operating": 1.0,
+          "tar_at_operating_ci": [
+            1.0,
+            1.0
+          ],
+          "false_identification_at_operating": 0.002687787092012646,
+          "false_identification_at_operating_ci": [
+            0.0023573968827903754,
+            0.00308003116167635
+          ],
+          "genuine_probes": 2278,
+          "stranger_probes": 90781
+        }
+      },
+      "heldout": {
+        "clean": {
+          "rank1": 0.9991866244916403,
+          "rank1_ci": [
+            0.9986470214797103,
+            0.9996363371401831
+          ],
+          "tar_at_far_1e-3": 0.99692724807953,
+          "tar_at_far_1e-3_ci": [
+            0.9957052159702469,
+            0.9979109560781304
+          ],
+          "tar_at_operating": 0.9978309986443742,
+          "tar_at_operating_ci": [
+            0.9969921617475788,
+            0.9985956749125553
+          ],
+          "false_identification_at_operating": 0.001686487427508242,
+          "false_identification_at_operating_ci": [
+            0.001532982021322504,
+            0.001871378744062753
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.0015189267411622619,
+          "false_identification_at_memento_tar_ci": [
+            0.0009604531859442048,
+            0.007958266373391677
+          ]
+        },
+        "motion_blur": {
+          "rank1": 0.9936737460460913,
+          "rank1_ci": [
+            0.9921706763190419,
+            0.9951827591035182
+          ],
+          "tar_at_far_1e-3": 0.9292363307727067,
+          "tar_at_far_1e-3_ci": [
+            0.9234227783338609,
+            0.9350953439949008
+          ],
+          "tar_at_operating": 0.92950745594216,
+          "tar_at_operating_ci": [
+            0.9247040089087728,
+            0.9346281044370099
+          ],
+          "false_identification_at_operating": 0.001009716343695257,
+          "false_identification_at_operating_ci": [
+            0.000893268661125023,
+            0.0011597735167043282
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.001009716343695257,
+          "false_identification_at_memento_tar_ci": [
+            0.0007627765135160216,
+            0.001335425142261093
+          ]
+        },
+        "low_light": {
+          "rank1": 0.9014911884319927,
+          "rank1_ci": [
+            0.8962037727773021,
+            0.9075702972735822
+          ],
+          "tar_at_far_1e-3": 0.7690917306823317,
+          "tar_at_far_1e-3_ci": [
+            0.7599608371355099,
+            0.7763456779640356
+          ],
+          "tar_at_operating": 0.7428829643018527,
+          "tar_at_operating_ci": [
+            0.7342730985383218,
+            0.7502680239197954
+          ],
+          "false_identification_at_operating": 0.0005135626230863808,
+          "false_identification_at_operating_ci": [
+            0.0004383708669225708,
+            0.0006147963893498719
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.0005135626230863808,
+          "false_identification_at_memento_tar_ci": [
+            0.0003961111030722659,
+            0.0006551766002474099
+          ]
+        },
+        "distance": {
+          "rank1": 0.9974694984184365,
+          "rank1_ci": [
+            0.9965739501880218,
+            0.9983276300960569
+          ],
+          "tar_at_far_1e-3": 0.9446904654315409,
+          "tar_at_far_1e-3_ci": [
+            0.9390440403036328,
+            0.9491811907041118
+          ],
+          "tar_at_operating": 0.9478535924084952,
+          "tar_at_operating_ci": [
+            0.9431831934026492,
+            0.9521932773309426
+          ],
+          "false_identification_at_operating": 0.0011946859325187417,
+          "false_identification_at_operating_ci": [
+            0.0010465636581734317,
+            0.001331929525529383
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.0011859814812799896,
+          "false_identification_at_memento_tar_ci": [
+            0.0009181619365255934,
+            0.0015286569837129505
+          ]
+        },
+        "occlusion": {
+          "rank1": 0.9952101220063263,
+          "rank1_ci": [
+            0.9939563786745159,
+            0.9965142250508555
+          ],
+          "tar_at_far_1e-3": 0.9551739719837324,
+          "tar_at_far_1e-3_ci": [
+            0.9504214415576508,
+            0.9590510306733718
+          ],
+          "tar_at_operating": 0.9565295978309987,
+          "tar_at_operating_ci": [
+            0.9524289865094645,
+            0.9610967073786426
+          ],
+          "false_identification_at_operating": 0.001159868127563733,
+          "false_identification_at_operating_ci": [
+            0.0010206353322935087,
+            0.0013101112730876797
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.0011446353378959165,
+          "false_identification_at_memento_tar_ci": [
+            0.0008409191169647938,
+            0.0016856793035738814
+          ]
+        },
+        "side_view": {
+          "rank1": 0.995922066153149,
+          "rank1_ci": [
+            0.9931756730486058,
+            0.9981718464351006
+          ],
+          "tar_at_far_1e-3": 0.9950158586316267,
+          "tar_at_far_1e-3_ci": [
+            0.9918637429256423,
+            0.9973592125351827
+          ],
+          "tar_at_operating": 0.995922066153149,
+          "tar_at_operating_ci": [
+            0.9931756730486058,
+            0.9981718464351006
+          ],
+          "false_identification_at_operating": 0.0026819548953820427,
+          "false_identification_at_operating_ci": [
+            0.00233536809128936,
+            0.003088105258120882
+          ],
+          "genuine_probes": 2207,
+          "stranger_probes": 92097,
+          "false_identification_at_memento_tar": 0.001650433781773565,
+          "false_identification_at_memento_tar_ci": [
+            0.0002701901266716017,
+            0.0019247828649242768
+          ]
+        }
+      }
+    },
+    "sface_plain": {
+      "pipeline": "sface_plain",
+      "scorer": "max",
+      "margin": 0.0,
+      "ms_per_image": 48.20115550000992,
+      "licence": "YuNet MIT, SFace Apache-2.0 (OpenCV Zoo)",
+      "operating_threshold": 0.43257924914360046,
+      "dev": {
+        "clean": {
+          "rank1": 1.0,
+          "rank1_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_far_1e-3": 0.9968530174009627,
+          "tar_at_far_1e-3_ci": [
+            0.9955696123948622,
+            0.9979385089834902
+          ],
+          "tar_at_operating": 0.9974083672713809,
+          "tar_at_operating_ci": [
+            0.9961586224827418,
+            0.9983869771405827
+          ],
+          "false_identification_at_operating": 0.0018511361540285817,
+          "false_identification_at_operating_ci": [
+            0.0016939757381308528,
+            0.0020646699537147585
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "motion_blur": {
+          "rank1": 0.9952795261014439,
+          "rank1_ci": [
+            0.9941964227370873,
+            0.9965770303893228
+          ],
+          "tar_at_far_1e-3": 0.9145686782673084,
+          "tar_at_far_1e-3_ci": [
+            0.9097663022612617,
+            0.9208968546444645
+          ],
+          "tar_at_operating": 0.9093854128100703,
+          "tar_at_operating_ci": [
+            0.9044202022340057,
+            0.9145197395197395
+          ],
+          "false_identification_at_operating": 0.0007202522639636711,
+          "false_identification_at_operating_ci": [
+            0.0006235195377300248,
+            0.000832372527338396
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "low_light": {
+          "rank1": 0.9161421695668271,
+          "rank1_ci": [
+            0.9114052593766264,
+            0.9200497054500959
+          ],
+          "tar_at_far_1e-3": 0.753054424287301,
+          "tar_at_far_1e-3_ci": [
+            0.7463813815353573,
+            0.7619980018039906
+          ],
+          "tar_at_operating": 0.7139022584228064,
+          "tar_at_operating_ci": [
+            0.7059360553447501,
+            0.7232297402111023
+          ],
+          "false_identification_at_operating": 0.00034036311254380803,
+          "false_identification_at_operating_ci": [
+            0.00028435602588877765,
+            0.0004095873946991013
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "distance": {
+          "rank1": 0.9962051092188079,
+          "rank1_ci": [
+            0.995105734601533,
+            0.9974340430376922
+          ],
+          "tar_at_far_1e-3": 0.9281747500925583,
+          "tar_at_far_1e-3_ci": [
+            0.9218680456251306,
+            0.9361859417985962
+          ],
+          "tar_at_operating": 0.9219733432062199,
+          "tar_at_operating_ci": [
+            0.9169553745391567,
+            0.9275890703449923
+          ],
+          "false_identification_at_operating": 0.0007971084506671117,
+          "false_identification_at_operating_ci": [
+            0.0007114320684162467,
+            0.0008785496743011397
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "occlusion": {
+          "rank1": 0.9968530174009627,
+          "rank1_ci": [
+            0.9958131810202084,
+            0.9976595419982369
+          ],
+          "tar_at_far_1e-3": 0.9584413180303591,
+          "tar_at_far_1e-3_ci": [
+            0.9544917613964226,
+            0.9622859664505676
+          ],
+          "tar_at_operating": 0.9575157349129952,
+          "tar_at_operating_ci": [
+            0.9536925796018061,
+            0.9614727457774359
+          ],
+          "false_identification_at_operating": 0.0009354495867333046,
+          "false_identification_at_operating_ci": [
+            0.0008142390842813777,
+            0.0010484702171717948
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "side_view": {
+          "rank1": 1.0,
+          "rank1_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_far_1e-3": 0.9995610184372257,
+          "tar_at_far_1e-3_ci": [
+            0.998665670109618,
+            1.0
+          ],
+          "tar_at_operating": 1.0,
+          "tar_at_operating_ci": [
+            1.0,
+            1.0
+          ],
+          "false_identification_at_operating": 0.0026547405294059328,
+          "false_identification_at_operating_ci": [
+            0.002344952819417185,
+            0.0029954228480431433
+          ],
+          "genuine_probes": 2278,
+          "stranger_probes": 90781
+        }
+      },
+      "heldout": {
+        "clean": {
+          "rank1": 0.998915499322187,
+          "rank1_ci": [
+            0.9982808463524391,
+            0.9994587328761284
+          ],
+          "tar_at_far_1e-3": 0.9953004970628107,
+          "tar_at_far_1e-3_ci": [
+            0.9938472182786968,
+            0.9967096601953144
+          ],
+          "tar_at_operating": 0.996023497514686,
+          "tar_at_operating_ci": [
+            0.9947895322438403,
+            0.9972495155652282
+          ],
+          "false_identification_at_operating": 0.0014536433568716203,
+          "false_identification_at_operating_ci": [
+            0.0013166160677714465,
+            0.001623591092001185
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.004839674888746232,
+          "false_identification_at_memento_tar_ci": [
+            0.0027447465720216156,
+            0.020364173323718635
+          ]
+        },
+        "motion_blur": {
+          "rank1": 0.9921373700858563,
+          "rank1_ci": [
+            0.9902125376855156,
+            0.9941203075531434
+          ],
+          "tar_at_far_1e-3": 0.9030275643922278,
+          "tar_at_far_1e-3_ci": [
+            0.8953412917910276,
+            0.9112548266586344
+          ],
+          "tar_at_operating": 0.900677812923633,
+          "tar_at_operating_ci": [
+            0.893459017310506,
+            0.9080879443879174
+          ],
+          "false_identification_at_operating": 0.0008856779135430381,
+          "false_identification_at_operating_ci": [
+            0.0007539583967455776,
+            0.0010488707670989698
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.0029029344881238645,
+          "false_identification_at_memento_tar_ci": [
+            0.0021394083981785134,
+            0.003559570998630793
+          ]
+        },
+        "low_light": {
+          "rank1": 0.8966109353818346,
+          "rank1_ci": [
+            0.8913971833286581,
+            0.9024516007723746
+          ],
+          "tar_at_far_1e-3": 0.7388160867600543,
+          "tar_at_far_1e-3_ci": [
+            0.7292731911335077,
+            0.7498100456428165
+          ],
+          "tar_at_operating": 0.710347943967465,
+          "tar_at_operating_ci": [
+            0.700502430702583,
+            0.7192398331796864
+          ],
+          "false_identification_at_operating": 0.0005287954127541972,
+          "false_identification_at_operating_ci": [
+            0.0004447916437750461,
+            0.0006517753190189623
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.0010510624870793302,
+          "false_identification_at_memento_tar_ci": [
+            0.0008526350038793991,
+            0.0014494805429613666
+          ]
+        },
+        "distance": {
+          "rank1": 0.9961138725711703,
+          "rank1_ci": [
+            0.9945940376878033,
+            0.9973280627006297
+          ],
+          "tar_at_far_1e-3": 0.9149570718481699,
+          "tar_at_far_1e-3_ci": [
+            0.9061725319357592,
+            0.9221423122796364
+          ],
+          "tar_at_operating": 0.9239042024401265,
+          "tar_at_operating_ci": [
+            0.9175493686995388,
+            0.9292945785810286
+          ],
+          "false_identification_at_operating": 0.001283906557715952,
+          "false_identification_at_operating_ci": [
+            0.0011273054280114961,
+            0.0014252497054090662
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.002887701698456048,
+          "false_identification_at_memento_tar_ci": [
+            0.002257926757114705,
+            0.004165581316791666
+          ]
+        },
+        "occlusion": {
+          "rank1": 0.9941256213285133,
+          "rank1_ci": [
+            0.9924344682053702,
+            0.9955635901246498
+          ],
+          "tar_at_far_1e-3": 0.9398102123813827,
+          "tar_at_far_1e-3_ci": [
+            0.9349192388227539,
+            0.9448457136828546
+          ],
+          "tar_at_operating": 0.9430637144148215,
+          "tar_at_operating_ci": [
+            0.9385177216408797,
+            0.9479202108280048
+          ],
+          "false_identification_at_operating": 0.001277378219286888,
+          "false_identification_at_operating_ci": [
+            0.0011445519051803033,
+            0.0014439657000361735
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.003164068025286431,
+          "false_identification_at_memento_tar_ci": [
+            0.002303918880427667,
+            0.00407383530806856
+          ]
+        },
+        "side_view": {
+          "rank1": 0.9950158586316267,
+          "rank1_ci": [
+            0.9919374830852503,
+            0.9976833440413938
+          ],
+          "tar_at_far_1e-3": 0.9941096511101042,
+          "tar_at_far_1e-3_ci": [
+            0.9904155197184858,
+            0.9968568965777973
+          ],
+          "tar_at_operating": 0.9941096511101042,
+          "tar_at_operating_ci": [
+            0.9907935500253936,
+            0.996890025878588
+          ],
+          "false_identification_at_operating": 0.0023453532688361184,
+          "false_identification_at_operating_ci": [
+            0.0020096567712987535,
+            0.002720186822069519
+          ],
+          "genuine_probes": 2207,
+          "stranger_probes": 92097,
+          "false_identification_at_memento_tar": NaN,
+          "false_identification_at_memento_tar_ci": [
+            0.0005469768156001387,
+            0.004238563789270245
+          ]
+        }
+      }
+    },
+    "facenet": {
+      "pipeline": "facenet",
+      "scorer": "max",
+      "margin": 0.0,
+      "ms_per_image": 102.3967619994437,
+      "licence": "facenet-pytorch MIT, weights trained on VGGFace2",
+      "operating_threshold": 0.7223908305168152,
+      "dev": {
+        "clean": {
+          "rank1": 1.0,
+          "rank1_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_far_1e-3": 0.8649574231766013,
+          "tar_at_far_1e-3_ci": [
+            0.828039977896296,
+            0.880718644913032
+          ],
+          "tar_at_operating": 0.9085523880044428,
+          "tar_at_operating_ci": [
+            0.9006601039963399,
+            0.9161362434592787
+          ],
+          "false_identification_at_operating": 0.001800630659909178,
+          "false_identification_at_operating_ci": [
+            0.001504911947982169,
+            0.0021429814242563587
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "motion_blur": {
+          "rank1": 0.9740836727138097,
+          "rank1_ci": [
+            0.9712040657162876,
+            0.9768005458404766
+          ],
+          "tar_at_far_1e-3": 0.38763420955201777,
+          "tar_at_far_1e-3_ci": [
+            0.3605524649381051,
+            0.4123520186913425
+          ],
+          "tar_at_operating": 0.322843391336542,
+          "tar_at_operating_ci": [
+            0.3119270617535977,
+            0.33278590001331565
+          ],
+          "false_identification_at_operating": 0.0006785303340389463,
+          "false_identification_at_operating_ci": [
+            0.0005598199924264143,
+            0.0008245242483958884
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "low_light": {
+          "rank1": 0.9091077378748612,
+          "rank1_ci": [
+            0.9036226994308757,
+            0.9144754922075672
+          ],
+          "tar_at_far_1e-3": 0.3884672343576453,
+          "tar_at_far_1e-3_ci": [
+            0.37277933417188036,
+            0.4074347951469169
+          ],
+          "tar_at_operating": 0.3646797482413921,
+          "tar_at_operating_ci": [
+            0.35262351020645877,
+            0.37804233434264395
+          ],
+          "false_identification_at_operating": 0.0007729536491317447,
+          "false_identification_at_operating_ci": [
+            0.0006389958060166827,
+            0.0009082158570640004
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "distance": {
+          "rank1": 0.9746390225842281,
+          "rank1_ci": [
+            0.9709687008692736,
+            0.9776492261463948
+          ],
+          "tar_at_far_1e-3": 0.32386153276564233,
+          "tar_at_far_1e-3_ci": [
+            0.3021434487677601,
+            0.3467161544413751
+          ],
+          "tar_at_operating": 0.3036838208071085,
+          "tar_at_operating_ci": [
+            0.2925382026008554,
+            0.31545830467597036
+          ],
+          "false_identification_at_operating": 0.0008432221626891761,
+          "false_identification_at_operating_ci": [
+            0.0007048475180110109,
+            0.001002739494492273
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "occlusion": {
+          "rank1": 0.9754720473898556,
+          "rank1_ci": [
+            0.9730591083846085,
+            0.9783396648429205
+          ],
+          "tar_at_far_1e-3": 0.4561273602369493,
+          "tar_at_far_1e-3_ci": [
+            0.4307913364048403,
+            0.47545322819209934
+          ],
+          "tar_at_operating": 0.3661606812291744,
+          "tar_at_operating_ci": [
+            0.3527808024475705,
+            0.3813735848039897
+          ],
+          "false_identification_at_operating": 0.0005006631590966982,
+          "false_identification_at_operating_ci": [
+            0.0004061846359116255,
+            0.0006214624868452542
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "side_view": {
+          "rank1": 1.0,
+          "rank1_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_far_1e-3": 0.7313432835820896,
+          "tar_at_far_1e-3_ci": [
+            0.6985899327955697,
+            0.7956961764595738
+          ],
+          "tar_at_operating": 0.9038630377524144,
+          "tar_at_operating_ci": [
+            0.8910355412920844,
+            0.9163190351893469
+          ],
+          "false_identification_at_operating": 0.002963175113735253,
+          "false_identification_at_operating_ci": [
+            0.002484846206884923,
+            0.0035911303448682252
+          ],
+          "genuine_probes": 2278,
+          "stranger_probes": 90781
+        }
+      },
+      "heldout": {
+        "clean": {
+          "rank1": 0.9982828739267962,
+          "rank1_ci": [
+            0.9974697895526518,
+            0.9990090953239225
+          ],
+          "tar_at_far_1e-3": 0.9402620876638048,
+          "tar_at_far_1e-3_ci": [
+            0.9321629578698355,
+            0.946766630924515
+          ],
+          "tar_at_operating": 0.8940804338002711,
+          "tar_at_operating_ci": [
+            0.8857927933383499,
+            0.902702174520245
+          ],
+          "false_identification_at_operating": 0.00024590074749475014,
+          "false_identification_at_operating_ci": [
+            0.00015874436756600476,
+            0.00037230517670105984
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.5150510842482074,
+          "false_identification_at_memento_tar_ci": [
+            0.14385991003311768,
+            0.6834018618490514
+          ]
+        },
+        "motion_blur": {
+          "rank1": 0.9719837324898328,
+          "rank1_ci": [
+            0.9687061841866159,
+            0.974924347232808
+          ],
+          "tar_at_far_1e-3": 0.4629010393131496,
+          "tar_at_far_1e-3_ci": [
+            0.43819540393047796,
+            0.4885815281489156
+          ],
+          "tar_at_operating": 0.3483958427474017,
+          "tar_at_operating_ci": [
+            0.338003039177002,
+            0.35997877460253275
+          ],
+          "false_identification_at_operating": 0.0003372974855016484,
+          "false_identification_at_operating_ci": [
+            0.000273061631407387,
+            0.0004276012138186081
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.17178016908396532,
+          "false_identification_at_memento_tar_ci": [
+            0.1512329905546591,
+            0.19132589890342927
+          ]
+        },
+        "low_light": {
+          "rank1": 0.8893809308630818,
+          "rank1_ci": [
+            0.8838520138500651,
+            0.895236042916894
+          ],
+          "tar_at_far_1e-3": 0.48892905558065974,
+          "tar_at_far_1e-3_ci": [
+            0.4767421277370002,
+            0.5038383372802465
+          ],
+          "tar_at_operating": 0.3601446000903751,
+          "tar_at_operating_ci": [
+            0.34886388533486107,
+            0.3715180899182901
+          ],
+          "false_identification_at_operating": 0.0002981274549272634,
+          "false_identification_at_operating_ci": [
+            0.00023500287312208545,
+            0.0003819881414564298
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.02299280794716398,
+          "false_identification_at_memento_tar_ci": [
+            0.019746789827168737,
+            0.027131921510829125
+          ]
+        },
+        "distance": {
+          "rank1": 0.9679168549480344,
+          "rank1_ci": [
+            0.9648633385985483,
+            0.9716706305200531
+          ],
+          "tar_at_far_1e-3": 0.46723904202440125,
+          "tar_at_far_1e-3_ci": [
+            0.4559619050062685,
+            0.48123142102294936
+          ],
+          "tar_at_operating": 0.3439674649796656,
+          "tar_at_operating_ci": [
+            0.33236520905991396,
+            0.3554734776846916
+          ],
+          "false_identification_at_operating": 0.00026766187559163065,
+          "false_identification_at_operating_ci": [
+            0.00022417408450480983,
+            0.00031988052622878617
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.31079025536683824,
+          "false_identification_at_memento_tar_ci": [
+            0.27418956165679736,
+            0.3329205117501201
+          ]
+        },
+        "occlusion": {
+          "rank1": 0.9619521012200632,
+          "rank1_ci": [
+            0.9588604786909208,
+            0.9655915843417303
+          ],
+          "tar_at_far_1e-3": 0.5684591052869408,
+          "tar_at_far_1e-3_ci": [
+            0.5577595229457646,
+            0.58769331154709
+          ],
+          "tar_at_operating": 0.34604609127880703,
+          "tar_at_operating_ci": [
+            0.33249935353389976,
+            0.3613089468747501
+          ],
+          "false_identification_at_operating": 0.00012621454296190713,
+          "false_identification_at_operating_ci": [
+            9.575228709279377e-05,
+            0.00016319395413700634
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.3373540644347003,
+          "false_identification_at_memento_tar_ci": [
+            0.2391669990040652,
+            0.5871140131517089
+          ]
+        },
+        "side_view": {
+          "rank1": 0.995922066153149,
+          "rank1_ci": [
+            0.9934368126030199,
+            0.9982058957846729
+          ],
+          "tar_at_far_1e-3": 0.9311282283642954,
+          "tar_at_far_1e-3_ci": [
+            0.9125567951795595,
+            0.9430269084654317
+          ],
+          "tar_at_operating": 0.898504757589488,
+          "tar_at_operating_ci": [
+            0.8869039948453609,
+            0.9108978174592708
+          ],
+          "false_identification_at_operating": 0.0004777571473555056,
+          "false_identification_at_operating_ci": [
+            0.00033654408124847527,
+            0.0006731897310945811
+          ],
+          "genuine_probes": 2207,
+          "stranger_probes": 92097,
+          "false_identification_at_memento_tar": 0.537237912201266,
+          "false_identification_at_memento_tar_ci": [
+            0.09267059926132201,
+            0.5394831691216461
+          ]
+        }
+      }
+    },
+    "dlib": {
+      "pipeline": "dlib",
+      "scorer": "max",
+      "margin": 0.0,
+      "ms_per_image": 346.680253000045,
+      "licence": "dlib Boost, models CC0 (davisking/dlib-models)",
+      "operating_threshold": -0.4347282648086548,
+      "dev": {
+        "clean": {
+          "rank1": 0.9957423176601259,
+          "rank1_ci": [
+            0.9945756453951359,
+            0.9969008601328531
+          ],
+          "tar_at_far_1e-3": 0.7257497223250647,
+          "tar_at_far_1e-3_ci": [
+            0.7035784587348755,
+            0.7455757689706061
+          ],
+          "tar_at_operating": 0.792299148463532,
+          "tar_at_operating_ci": [
+            0.7822011595055185,
+            0.8033341734578204
+          ],
+          "false_identification_at_operating": 0.0017764758583738108,
+          "false_identification_at_operating_ci": [
+            0.0014916648809496164,
+            0.0020654897718926125
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "motion_blur": {
+          "rank1": 0.9218807848944836,
+          "rank1_ci": [
+            0.9169747496673974,
+            0.9266583582549008
+          ],
+          "tar_at_far_1e-3": 0.22750833024805628,
+          "tar_at_far_1e-3_ci": [
+            0.20091531473662538,
+            0.24323081867174112
+          ],
+          "tar_at_operating": 0.24268789337282487,
+          "tar_at_operating_ci": [
+            0.2326480942057908,
+            0.2526414017484386
+          ],
+          "false_identification_at_operating": 0.0011177085437728922,
+          "false_identification_at_operating_ci": [
+            0.0009714837312042825,
+            0.0013010277171350124
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "low_light": {
+          "rank1": 0.6453165494261385,
+          "rank1_ci": [
+            0.6349005929423701,
+            0.6559464882282603
+          ],
+          "tar_at_far_1e-3": 0.2542576823398741,
+          "tar_at_far_1e-3_ci": [
+            0.23513315879816293,
+            0.2710524770997589
+          ],
+          "tar_at_operating": 0.23565346168085893,
+          "tar_at_operating_ci": [
+            0.2246145038777831,
+            0.244632965614637
+          ],
+          "false_identification_at_operating": 0.0008388303805918365,
+          "false_identification_at_operating_ci": [
+            0.0006894764966846838,
+            0.0009803536327132169
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "distance": {
+          "rank1": 0.9470566456867827,
+          "rank1_ci": [
+            0.9426063118632623,
+            0.9520601410192849
+          ],
+          "tar_at_far_1e-3": 0.240836727138097,
+          "tar_at_far_1e-3_ci": [
+            0.21436046708194814,
+            0.26089704910510936
+          ],
+          "tar_at_operating": 0.2180673824509441,
+          "tar_at_operating_ci": [
+            0.20499695158290085,
+            0.23078345598628783
+          ],
+          "false_identification_at_operating": 0.0009047071120519284,
+          "false_identification_at_operating_ci": [
+            0.000755183574598971,
+            0.0010605697304806204
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "occlusion": {
+          "rank1": 0.48694927804516847,
+          "rank1_ci": [
+            0.47552821795941064,
+            0.5000743020983738
+          ],
+          "tar_at_far_1e-3": 0.21862273232136245,
+          "tar_at_far_1e-3_ci": [
+            0.20118936321001735,
+            0.23208738841611265
+          ],
+          "tar_at_operating": 0.11088485746019992,
+          "tar_at_operating_ci": [
+            0.1036312012082715,
+            0.11990267491162784
+          ],
+          "false_identification_at_operating": 0.00013834113606619295,
+          "false_identification_at_operating_ci": [
+            0.0001010110292040078,
+            0.0001878157451181209
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "side_view": {
+          "rank1": 0.9916593503072871,
+          "rank1_ci": [
+            0.9876530744490001,
+            0.9952344696436117
+          ],
+          "tar_at_far_1e-3": 0.6865671641791045,
+          "tar_at_far_1e-3_ci": [
+            0.6566066402814423,
+            0.7145690549013832
+          ],
+          "tar_at_operating": 0.7704126426690079,
+          "tar_at_operating_ci": [
+            0.7528475291043003,
+            0.7870870666980305
+          ],
+          "false_identification_at_operating": 0.002114980006829623,
+          "false_identification_at_operating_ci": [
+            0.0017554013482518067,
+            0.002527786100289961
+          ],
+          "genuine_probes": 2278,
+          "stranger_probes": 90781
+        }
+      },
+      "heldout": {
+        "clean": {
+          "rank1": 0.996023497514686,
+          "rank1_ci": [
+            0.994976598761882,
+            0.9970126896440331
+          ],
+          "tar_at_far_1e-3": 0.8737460460912788,
+          "tar_at_far_1e-3_ci": [
+            0.8659154201114381,
+            0.8852105671606338
+          ],
+          "tar_at_operating": 0.8010845006778129,
+          "tar_at_operating_ci": [
+            0.7919908762488773,
+            0.8105271518704436
+          ],
+          "false_identification_at_operating": 0.0003394735983113365,
+          "false_identification_at_operating_ci": [
+            0.00026106412171419843,
+            0.0004417559717826293
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": NaN,
+          "false_identification_at_memento_tar_ci": [
+            NaN,
+            NaN
+          ]
+        },
+        "motion_blur": {
+          "rank1": 0.9111613194758247,
+          "rank1_ci": [
+            0.904786330604718,
+            0.9165316158376251
+          ],
+          "tar_at_far_1e-3": 0.39855399909624944,
+          "tar_at_far_1e-3_ci": [
+            0.3814394469258582,
+            0.41345393591672397
+          ],
+          "tar_at_operating": 0.2593764121102576,
+          "tar_at_operating_ci": [
+            0.24864248790418922,
+            0.27089513624062
+          ],
+          "false_identification_at_operating": 0.0002284918450172457,
+          "false_identification_at_operating_ci": [
+            0.00018716547646120032,
+            0.0002697930469598331
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": NaN,
+          "false_identification_at_memento_tar_ci": [
+            NaN,
+            NaN
+          ]
+        },
+        "low_light": {
+          "rank1": 0.6208766380478988,
+          "rank1_ci": [
+            0.6088497658990039,
+            0.6312232002698226
+          ],
+          "tar_at_far_1e-3": 0.34523271577044734,
+          "tar_at_far_1e-3_ci": [
+            0.33113540846175216,
+            0.3682156696860131
+          ],
+          "tar_at_operating": 0.23569814731134206,
+          "tar_at_operating_ci": [
+            0.22693288758343427,
+            0.24511306905195054
+          ],
+          "false_identification_at_operating": 0.00015015178386847575,
+          "false_identification_at_operating_ci": [
+            0.00011200010513323591,
+            0.00019367842336820914
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": NaN,
+          "false_identification_at_memento_tar_ci": [
+            NaN,
+            NaN
+          ]
+        },
+        "distance": {
+          "rank1": 0.9436963398102124,
+          "rank1_ci": [
+            0.9388122941026023,
+            0.94831954483781
+          ],
+          "tar_at_far_1e-3": 0.37704473565295976,
+          "tar_at_far_1e-3_ci": [
+            0.3422597579986262,
+            0.3946662122995034
+          ],
+          "tar_at_operating": 0.2252146407591505,
+          "tar_at_operating_ci": [
+            0.2149884471211783,
+            0.2362804424572312
+          ],
+          "false_identification_at_operating": 0.0003764675160760334,
+          "false_identification_at_operating_ci": [
+            0.0002882970919486256,
+            0.0004700485757391982
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": NaN,
+          "false_identification_at_memento_tar_ci": [
+            0.5180524034434926,
+            0.740917670248722
+          ]
+        },
+        "occlusion": {
+          "rank1": 0.424672390420244,
+          "rank1_ci": [
+            0.4119132916496535,
+            0.4360875580275892
+          ],
+          "tar_at_far_1e-3": 0.2535020334387709,
+          "tar_at_far_1e-3_ci": [
+            0.24109196893254806,
+            0.2654601813670494
+          ],
+          "tar_at_operating": 0.10013556258472661,
+          "tar_at_operating_ci": [
+            0.09390480770565866,
+            0.10694752295256715
+          ],
+          "false_identification_at_operating": 3.6993917764696925e-05,
+          "false_identification_at_operating_ci": [
+            1.9585187929882424e-05,
+            5.337146572507154e-05
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": NaN,
+          "false_identification_at_memento_tar_ci": [
+            NaN,
+            NaN
+          ]
+        },
+        "side_view": {
+          "rank1": 0.991391028545537,
+          "rank1_ci": [
+            0.9877274510995201,
+            0.9949582311158988
+          ],
+          "tar_at_far_1e-3": 0.7784322609877662,
+          "tar_at_far_1e-3_ci": [
+            0.7591163628606297,
+            0.8354928292553073
+          ],
+          "tar_at_operating": 0.7761667421839601,
+          "tar_at_operating_ci": [
+            0.7590250752828772,
+            0.7945607493502079
+          ],
+          "false_identification_at_operating": 0.0009012237097842492,
+          "false_identification_at_operating_ci": [
+            0.0006948795533616,
+            0.0011302938030616659
+          ],
+          "genuine_probes": 2207,
+          "stranger_probes": 92097,
+          "false_identification_at_memento_tar": NaN,
+          "false_identification_at_memento_tar_ci": [
+            0.20669712127952777,
+            0.20669712127952777
+          ]
+        }
+      }
+    },
+    "insightface": {
+      "pipeline": "insightface",
+      "scorer": "max",
+      "margin": 0.0,
+      "ms_per_image": 504.93331699988175,
+      "licence": "code MIT, buffalo_l weights non-commercial research only (reference, not shipped)",
+      "operating_threshold": 0.2910787761211395,
+      "dev": {
+        "clean": {
+          "rank1": 1.0,
+          "rank1_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_far_1e-3": 1.0,
+          "tar_at_far_1e-3_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_operating": 1.0,
+          "tar_at_operating_ci": [
+            1.0,
+            1.0
+          ],
+          "false_identification_at_operating": 0.0014822264578520671,
+          "false_identification_at_operating_ci": [
+            0.0012582906975066267,
+            0.0017130864740850986
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "motion_blur": {
+          "rank1": 0.9990744168826361,
+          "rank1_ci": [
+            0.9984300578961951,
+            0.99962875891176
+          ],
+          "tar_at_far_1e-3": 0.9959274342835986,
+          "tar_at_far_1e-3_ci": [
+            0.9942303913841195,
+            0.997044296293771
+          ],
+          "tar_at_operating": 0.9939837097371343,
+          "tar_at_operating_ci": [
+            0.9924693673580643,
+            0.9954489816807611
+          ],
+          "false_identification_at_operating": 0.0007905207775211025,
+          "false_identification_at_operating_ci": [
+            0.0006960401487689058,
+            0.0008959550556335306
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "low_light": {
+          "rank1": 0.9949092928544984,
+          "rank1_ci": [
+            0.9936916634795485,
+            0.9961237744784919
+          ],
+          "tar_at_far_1e-3": 0.9944465012958164,
+          "tar_at_far_1e-3_ci": [
+            0.9930947673768193,
+            0.9957033297781434
+          ],
+          "tar_at_operating": 0.9944465012958164,
+          "tar_at_operating_ci": [
+            0.9930947673768193,
+            0.9956552231827839
+          ],
+          "false_identification_at_operating": 0.0010847701780428462,
+          "false_identification_at_operating_ci": [
+            0.0009495999302500139,
+            0.0012275711641132636
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "distance": {
+          "rank1": 0.9999074416882636,
+          "rank1_ci": [
+            0.999720824086632,
+            1.0
+          ],
+          "tar_at_far_1e-3": 0.9935209181784525,
+          "tar_at_far_1e-3_ci": [
+            0.9922584034175533,
+            0.994996466645052
+          ],
+          "tar_at_operating": 0.9929655683080341,
+          "tar_at_operating_ci": [
+            0.9915612170487197,
+            0.9944134837771267
+          ],
+          "false_identification_at_operating": 0.0006412001862115609,
+          "false_identification_at_operating_ci": [
+            0.0005610810098233978,
+            0.0007312488209616266
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "occlusion": {
+          "rank1": 0.9975009255831173,
+          "rank1_ci": [
+            0.9965372751854483,
+            0.9985059365546741
+          ],
+          "tar_at_far_1e-3": 0.996482784154017,
+          "tar_at_far_1e-3_ci": [
+            0.9953707990030678,
+            0.9977724745602307
+          ],
+          "tar_at_operating": 0.996482784154017,
+          "tar_at_operating_ci": [
+            0.9953707990030678,
+            0.9977369101868889
+          ],
+          "false_identification_at_operating": 0.0007553865207423869,
+          "false_identification_at_operating_ci": [
+            0.000622544817812999,
+            0.0009092004894374051
+          ],
+          "genuine_probes": 10804,
+          "stranger_probes": 455396
+        },
+        "side_view": {
+          "rank1": 1.0,
+          "rank1_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_far_1e-3": 1.0,
+          "tar_at_far_1e-3_ci": [
+            1.0,
+            1.0
+          ],
+          "tar_at_operating": 1.0,
+          "tar_at_operating_ci": [
+            1.0,
+            1.0
+          ],
+          "false_identification_at_operating": 0.0022141196946497614,
+          "false_identification_at_operating_ci": [
+            0.0018278307289721872,
+            0.00264941119402814
+          ],
+          "genuine_probes": 2278,
+          "stranger_probes": 90781
+        }
+      },
+      "heldout": {
+        "clean": {
+          "rank1": 0.9990058743786715,
+          "rank1_ci": [
+            0.9981916321535563,
+            0.9996352727582773
+          ],
+          "tar_at_far_1e-3": 0.9986443741527339,
+          "tar_at_far_1e-3_ci": [
+            0.9977556369221571,
+            0.9993251320803731
+          ],
+          "tar_at_operating": 0.9986443741527339,
+          "tar_at_operating_ci": [
+            0.9978287371121765,
+            0.9993251320803731
+          ],
+          "false_identification_at_operating": 0.0008747973494945978,
+          "false_identification_at_operating_ci": [
+            0.0007484471494857916,
+            0.0010293404202635292
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.00017408902477504434,
+          "false_identification_at_memento_tar_ci": [
+            7.284844561577624e-05,
+            0.001104553149656081
+          ]
+        },
+        "motion_blur": {
+          "rank1": 0.9986443741527339,
+          "rank1_ci": [
+            0.9976437653423972,
+            0.9994587310918411
+          ],
+          "tar_at_far_1e-3": 0.988341617713511,
+          "tar_at_far_1e-3_ci": [
+            0.9859820502455953,
+            0.9908050246739676
+          ],
+          "tar_at_operating": 0.9868052417532761,
+          "tar_at_operating_ci": [
+            0.9845469743649732,
+            0.9893343486632786
+          ],
+          "false_identification_at_operating": 0.000644129391667664,
+          "false_identification_at_operating_ci": [
+            0.0005308193443471519,
+            0.0007702794094517313
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.00014144733262972352,
+          "false_identification_at_memento_tar_ci": [
+            5.00554183157394e-05,
+            0.00026660259577425876
+          ]
+        },
+        "low_light": {
+          "rank1": 0.9985539990962494,
+          "rank1_ci": [
+            0.997742847008992,
+            0.9992753409133763
+          ],
+          "tar_at_far_1e-3": 0.9957523723452327,
+          "tar_at_far_1e-3_ci": [
+            0.9942143823078339,
+            0.9969200883637338
+          ],
+          "tar_at_operating": 0.9956619972887483,
+          "tar_at_operating_ci": [
+            0.9942028801929044,
+            0.9968625119414296
+          ],
+          "false_identification_at_operating": 0.0008660928982558456,
+          "false_identification_at_operating_ci": [
+            0.0007484641711932278,
+            0.001016245322609095
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.00012403843015221908,
+          "false_identification_at_memento_tar_ci": [
+            4.6732669234003825e-05,
+            0.00022743631274685171
+          ]
+        },
+        "distance": {
+          "rank1": 0.9990058743786715,
+          "rank1_ci": [
+            0.9981486258084662,
+            0.9996384644368802
+          ],
+          "tar_at_far_1e-3": 0.994487121554451,
+          "tar_at_far_1e-3_ci": [
+            0.9928737176174829,
+            0.996161997869466
+          ],
+          "tar_at_operating": 0.9941256213285133,
+          "tar_at_operating_ci": [
+            0.9925028645525137,
+            0.99557604542258
+          ],
+          "false_identification_at_operating": 0.0007529350321520667,
+          "false_identification_at_operating_ci": [
+            0.0006386161241256621,
+            0.0008878714153279683
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.00014144733262972352,
+          "false_identification_at_memento_tar_ci": [
+            5.00554183157394e-05,
+            0.00026660259577425876
+          ]
+        },
+        "occlusion": {
+          "rank1": 0.9979213737008585,
+          "rank1_ci": [
+            0.99677841905981,
+            0.9988345247232433
+          ],
+          "tar_at_far_1e-3": 0.9939448712155445,
+          "tar_at_far_1e-3_ci": [
+            0.9919748864154526,
+            0.995564275684152
+          ],
+          "tar_at_operating": 0.992498870311794,
+          "tar_at_operating_ci": [
+            0.990445555845147,
+            0.9943402218486017
+          ],
+          "false_identification_at_operating": 0.0005853743458060866,
+          "false_identification_at_operating_ci": [
+            0.00046891691170482865,
+            0.0007246420026124518
+          ],
+          "genuine_probes": 11065,
+          "stranger_probes": 459535,
+          "false_identification_at_memento_tar": 0.00014144733262972352,
+          "false_identification_at_memento_tar_ci": [
+            5.00554183157394e-05,
+            0.00026660259577425876
+          ]
+        },
+        "side_view": {
+          "rank1": 0.9954689623923878,
+          "rank1_ci": [
+            0.9922441652826514,
+            0.9981372191705933
+          ],
+          "tar_at_far_1e-3": 0.9950158586316267,
+          "tar_at_far_1e-3_ci": [
+            0.9919374830852503,
+            0.9976833440413938
+          ],
+          "tar_at_operating": 0.9950158586316267,
+          "tar_at_operating_ci": [
+            0.9919374830852503,
+            0.9976833440413938
+          ],
+          "false_identification_at_operating": 0.0010423792305938305,
+          "false_identification_at_operating_ci": [
+            0.0008145431806110365,
+            0.0013142552273204006
+          ],
+          "genuine_probes": 2207,
+          "stranger_probes": 92097,
+          "false_identification_at_memento_tar": NaN,
+          "false_identification_at_memento_tar_ci": [
+            0.00023221998906830678,
+            0.8914188408392245
+          ]
+        }
+      }
+    }
+  }
+}

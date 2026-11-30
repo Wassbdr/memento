@@ -3,7 +3,7 @@ name = "memento"
 version = "0.1.0"
 description = "Prototype d'assistant vocal memoire pour patients atteints de la maladie d'Alzheimer."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.14"
 dependencies = [
     "openai-whisper>=20250625",
     "pillow<12",
@@ -23,9 +23,27 @@ memory-backends = [
     "sentence-transformers>=4.1.0",
 ]
 
+vision = [
+    "cryptography>=43",
+    "numpy>=1.26",
+    "opencv-python-headless>=4.10",
+]
+bridge = [
+    "websockets>=13",
+]
+voice-fast = [
+    "faster-whisper>=1.1",
+    "kokoro-onnx>=0.4",
+    "onnxruntime>=1.20",
+]
+
+[project.scripts]
+memento = "memento.cli:main"
+
 [dependency-groups]
 dev = [
     "pytest>=8.4.0",
+    "ruff==0.14.6",
 ]
 
 [tool.uv.sources]
@@ -40,6 +58,19 @@ explicit = true
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+markers = ["stack: needs the docker compose stack (Neo4j, ChromaDB, Ollama)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
 
 [build-system]
 requires = ["hatchling"]

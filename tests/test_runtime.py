@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+from memory_fixtures import build_snapshot
 import pytest
 
 from memento import (
@@ -14,8 +15,6 @@ from memento import (
     RealTimeMicrophone,
     RuntimeConfig,
     RuntimeTurn,
-    SegmentTranscription,
-    SpeakerConfig,
     SpeechSynthesizer,
     StreamingSpeechSegmenter,
     TextToSpeechBackendResult,
@@ -29,8 +28,6 @@ from memento import (
 )
 from memento.runtime import FileRuntimeObserver, MementoRuntime, load_snapshot_from_json_file
 from memento.runtime import cli as runtime_cli
-
-from memory_fixtures import build_snapshot
 
 
 class FakeInputDevice:

@@ -1,0 +1,297 @@
+{
+  "split": "heldout",
+  "model": "qwen2.5:1.5b",
+  "seed": 20261130,
+  "systems": {
+    "memento": {
+      "n": 140,
+      "accuracy": {
+        "value": 0.8929,
+        "ci95": [
+          0.8357,
+          0.9429
+        ]
+      },
+      "accuracy_answerable": {
+        "value": 0.9107,
+        "ci95": [
+          0.8545,
+          0.9615
+        ]
+      },
+      "unsupported_rate": {
+        "value": 0.0357,
+        "ci95": [
+          0.0071,
+          0.0714
+        ]
+      },
+      "abstention_when_absent": {
+        "value": 0.8214,
+        "ci95": [
+          0.6538,
+          0.9565
+        ]
+      },
+      "wrong_abstention": {
+        "value": 0.0893,
+        "ci95": [
+          0.0385,
+          0.1455
+        ]
+      },
+      "median_seconds": 1.042,
+      "by_category": {
+        "appointments": 1.0,
+        "episodes": 0.857,
+        "medication": 0.929,
+        "recognition": 0.857,
+        "relatives": 0.857,
+        "routines": 1.0,
+        "unanswerable": 0.821
+      }
+    },
+    "vector_rag": {
+      "n": 140,
+      "accuracy": {
+        "value": 0.6714,
+        "ci95": [
+          0.5929,
+          0.75
+        ]
+      },
+      "accuracy_answerable": {
+        "value": 0.6964,
+        "ci95": [
+          0.6071,
+          0.7798
+        ]
+      },
+      "unsupported_rate": {
+        "value": 0.1929,
+        "ci95": [
+          0.1286,
+          0.2643
+        ]
+      },
+      "abstention_when_absent": {
+        "value": 0.5714,
+        "ci95": [
+          0.3871,
+          0.7576
+        ]
+      },
+      "wrong_abstention": {
+        "value": 0.1696,
+        "ci95": [
+          0.1034,
+          0.2414
+        ]
+      },
+      "median_seconds": 5.35,
+      "by_category": {
+        "appointments": 0.714,
+        "episodes": 0.857,
+        "medication": 0.5,
+        "recognition": 0.536,
+        "relatives": 0.714,
+        "routines": 0.905,
+        "unanswerable": 0.571
+      }
+    },
+    "full_context": {
+      "n": 140,
+      "accuracy": {
+        "value": 0.6857,
+        "ci95": [
+          0.6071,
+          0.7571
+        ]
+      },
+      "accuracy_answerable": {
+        "value": 0.7768,
+        "ci95": [
+          0.6981,
+          0.8519
+        ]
+      },
+      "unsupported_rate": {
+        "value": 0.2143,
+        "ci95": [
+          0.15,
+          0.2857
+        ]
+      },
+      "abstention_when_absent": {
+        "value": 0.3214,
+        "ci95": [
+          0.15,
+          0.5
+        ]
+      },
+      "wrong_abstention": {
+        "value": 0.125,
+        "ci95": [
+          0.0672,
+          0.1909
+        ]
+      },
+      "median_seconds": 1.189,
+      "by_category": {
+        "appointments": 1.0,
+        "episodes": 0.857,
+        "medication": 0.929,
+        "recognition": 0.321,
+        "relatives": 0.952,
+        "routines": 0.905,
+        "unanswerable": 0.321
+      }
+    },
+    "mem0": {
+      "n": 140,
+      "accuracy": {
+        "value": 0.6571,
+        "ci95": [
+          0.5786,
+          0.7357
+        ]
+      },
+      "accuracy_answerable": {
+        "value": 0.6786,
+        "ci95": [
+          0.5856,
+          0.7615
+        ]
+      },
+      "unsupported_rate": {
+        "value": 0.2143,
+        "ci95": [
+          0.15,
+          0.2857
+        ]
+      },
+      "abstention_when_absent": {
+        "value": 0.5714,
+        "ci95": [
+          0.3871,
+          0.7576
+        ]
+      },
+      "wrong_abstention": {
+        "value": 0.1607,
+        "ci95": [
+          0.0965,
+          0.2308
+        ]
+      },
+      "median_seconds": 3.877,
+      "by_category": {
+        "appointments": 0.643,
+        "episodes": 0.857,
+        "medication": 0.571,
+        "recognition": 0.464,
+        "relatives": 0.714,
+        "routines": 0.905,
+        "unanswerable": 0.571
+      }
+    },
+    "memento_v1": {
+      "n": 140,
+      "accuracy": {
+        "value": 0.4643,
+        "ci95": [
+          0.3786,
+          0.55
+        ]
+      },
+      "accuracy_answerable": {
+        "value": 0.3661,
+        "ci95": [
+          0.2804,
+          0.4602
+        ]
+      },
+      "unsupported_rate": {
+        "value": 0.0786,
+        "ci95": [
+          0.0357,
+          0.1286
+        ]
+      },
+      "abstention_when_absent": {
+        "value": 0.8571,
+        "ci95": [
+          0.7143,
+          0.9677
+        ]
+      },
+      "wrong_abstention": {
+        "value": 0.5714,
+        "ci95": [
+          0.4775,
+          0.6609
+        ]
+      },
+      "median_seconds": 4.558,
+      "by_category": {
+        "appointments": 0.071,
+        "episodes": 0.429,
+        "medication": 0.0,
+        "recognition": 0.214,
+        "relatives": 0.571,
+        "routines": 0.762,
+        "unanswerable": 0.857
+      }
+    }
+  },
+  "memento_minus_reference": {
+    "vector_rag": {
+      "accuracy": [
+        0.2214,
+        0.1286,
+        0.3071
+      ],
+      "unsupported_rate": [
+        -0.1571,
+        -0.2286,
+        -0.0857
+      ]
+    },
+    "full_context": {
+      "accuracy": [
+        0.2071,
+        0.1214,
+        0.2929
+      ],
+      "unsupported_rate": [
+        -0.1786,
+        -0.2429,
+        -0.1143
+      ]
+    },
+    "mem0": {
+      "accuracy": [
+        0.2357,
+        0.1357,
+        0.3214
+      ],
+      "unsupported_rate": [
+        -0.1786,
+        -0.25,
+        -0.1071
+      ]
+    },
+    "memento_v1": {
+      "accuracy": [
+        0.4286,
+        0.3214,
+        0.5286
+      ],
+      "unsupported_rate": [
+        -0.0429,
+        -0.1,
+        0.0143
+      ]
+    }
+  }
+}

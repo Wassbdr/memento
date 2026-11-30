@@ -15,7 +15,6 @@ from .models import PatientMemorySnapshot
 from .recall import RecallNodeContext, build_memory_recall
 from .reorientation import build_reorientation_context
 from .semantic import LlamaIndexSemanticIndex, MemoryDocument, MemoryDocumentProjector
-from .transaction_log import InMemoryTransactionLog, MemoryTransactionLog
 from .sync_types import (
     MemoryRecall,
     MemorySyncReport,
@@ -23,6 +22,7 @@ from .sync_types import (
     PatientMemoryIntegrityReport,
     PatientReorientationContext,
 )
+from .transaction_log import InMemoryTransactionLog, MemoryTransactionLog
 
 
 class MemorySyncEngine:
