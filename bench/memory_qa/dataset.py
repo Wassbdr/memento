@@ -116,7 +116,7 @@ def build_case(index: int, split: str) -> PatientCase:
     morning_drug, evening_drug = rng.choice(_MORNING_DRUGS), rng.choice(_EVENING_DRUGS)
     morning_hour, evening_hour = rng.choice([7, 8, 9]), rng.choice([19, 20, 21])
     box_colour, box_place = rng.choice(_PILL_BOX_COLOURS), rng.choice(_PILL_BOX_PLACES)
-    (activity, activity_key), activity_place = rng.choice(_ACTIVITIES), rng.choice(_ACTIVITY_PLACES)
+    (activity, _), activity_place = rng.choice(_ACTIVITIES), rng.choice(_ACTIVITY_PLACES)
     activity_day, activity_hour = rng.choice(_WEEKDAYS[:5]), rng.choice([10, 14, 15, 16])
     aide_days = sorted(rng.sample(range(5), 2))
     aide_hour = rng.choice([8, 9, 10, 11])
