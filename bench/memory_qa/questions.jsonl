@@ -19,7 +19,7 @@
 {"split": "dev", "question_id": "dev-patient-00-q18", "patient_id": "dev-patient-00", "category": "unanswerable", "text": "Qui ai-je vu hier soir après le dîner ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-00-q19", "patient_id": "dev-patient-00", "category": "unanswerable", "text": "Combien coûte mon loyer ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-01-q00", "patient_id": "dev-patient-01", "category": "relatives", "text": "Comment s'appelle ma fille ?", "gold": [["Florence"]], "answerable": true, "reference": ""}
-{"split": "dev", "question_id": "dev-patient-01-q01", "patient_id": "dev-patient-01", "category": "relatives", "text": "Qui est Michel ?", "gold": [["voisin"]], "answerable": true, "reference": ""}
+{"split": "dev", "question_id": "dev-patient-01-q01", "patient_id": "dev-patient-01", "category": "relatives", "text": "Qui est Michel ?", "gold": [["voisin"], ["voisine"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-01-q02", "patient_id": "dev-patient-01", "category": "relatives", "text": "Comment s'appelle mon fils ?", "gold": [["Olivier"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-01-q03", "patient_id": "dev-patient-01", "category": "routines", "text": "Quels jours vient Sophie ?", "gold": [["mardi", "vendredi"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-01-q04", "patient_id": "dev-patient-01", "category": "routines", "text": "Qui vient déjeuner avec moi le samedi ?", "gold": [["Florence"]], "answerable": true, "reference": ""}
@@ -58,7 +58,7 @@
 {"split": "dev", "question_id": "dev-patient-02-q17", "patient_id": "dev-patient-02", "category": "unanswerable", "text": "Quel médicament est-ce que je prends à midi ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-02-q18", "patient_id": "dev-patient-02", "category": "unanswerable", "text": "Quel est le numéro de téléphone de mon fils ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-02-q19", "patient_id": "dev-patient-02", "category": "unanswerable", "text": "À quelle heure ai-je vu Franck ce matin ?", "gold": [], "answerable": false, "reference": ""}
-{"split": "dev", "question_id": "dev-patient-03-q00", "patient_id": "dev-patient-03", "category": "relatives", "text": "Qui est Josette ?", "gold": [["voisin"]], "answerable": true, "reference": ""}
+{"split": "dev", "question_id": "dev-patient-03-q00", "patient_id": "dev-patient-03", "category": "relatives", "text": "Qui est Josette ?", "gold": [["voisin"], ["voisine"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-03-q01", "patient_id": "dev-patient-03", "category": "relatives", "text": "Qui est Jules ?", "gold": [["petit-fils"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-03-q02", "patient_id": "dev-patient-03", "category": "relatives", "text": "Comment s'appelle mon petit-fils ?", "gold": [["Jules"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-03-q03", "patient_id": "dev-patient-03", "category": "routines", "text": "Quel jour Sylvie vient-elle déjeuner ?", "gold": [["dimanche"]], "answerable": true, "reference": ""}
@@ -79,10 +79,10 @@
 {"split": "dev", "question_id": "dev-patient-03-q18", "patient_id": "dev-patient-03", "category": "unanswerable", "text": "Quel est le nom de famille de Dr Vidal ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-03-q19", "patient_id": "dev-patient-03", "category": "unanswerable", "text": "Combien coûte mon loyer ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-04-q00", "patient_id": "dev-patient-04", "category": "relatives", "text": "Comment s'appelle mon petit-fils ?", "gold": [["Clément"]], "answerable": true, "reference": ""}
-{"split": "dev", "question_id": "dev-patient-04-q01", "patient_id": "dev-patient-04", "category": "relatives", "text": "Qui est Ginette ?", "gold": [["voisin"]], "answerable": true, "reference": ""}
+{"split": "dev", "question_id": "dev-patient-04-q01", "patient_id": "dev-patient-04", "category": "relatives", "text": "Qui est Ginette ?", "gold": [["voisin"], ["voisine"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-04-q02", "patient_id": "dev-patient-04", "category": "relatives", "text": "Qui est Clément ?", "gold": [["petit-fils"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-04-q03", "patient_id": "dev-patient-04", "category": "routines", "text": "Quels jours vient Samia ?", "gold": [["mardi", "mercredi"]], "answerable": true, "reference": ""}
-{"split": "dev", "question_id": "dev-patient-04-q04", "patient_id": "dev-patient-04", "category": "routines", "text": "Quel jour est-ce que je vais à le club de belote ?", "gold": [["lundi"]], "answerable": true, "reference": ""}
+{"split": "dev", "question_id": "dev-patient-04-q04", "patient_id": "dev-patient-04", "category": "routines", "text": "Quel jour est-ce que je vais au club de belote ?", "gold": [["lundi"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-04-q05", "patient_id": "dev-patient-04", "category": "routines", "text": "Quel soir mon fils me téléphone-t-il ?", "gold": [["mercredi"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-04-q06", "patient_id": "dev-patient-04", "category": "medication", "text": "À quelle heure dois-je prendre mon médicament du matin ?", "gold": [["8h"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-04-q07", "patient_id": "dev-patient-04", "category": "medication", "text": "Quel médicament est-ce que je prends le matin ?", "gold": [["Amlodipine"]], "answerable": true, "reference": ""}
@@ -120,7 +120,7 @@
 {"split": "dev", "question_id": "dev-patient-05-q19", "patient_id": "dev-patient-05", "category": "unanswerable", "text": "Quel est le numéro de téléphone de mon fils ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-06-q00", "patient_id": "dev-patient-06", "category": "relatives", "text": "Qui est Karim ?", "gold": [["aide"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-06-q01", "patient_id": "dev-patient-06", "category": "relatives", "text": "Comment s'appelle ma fille ?", "gold": [["Claire"]], "answerable": true, "reference": ""}
-{"split": "dev", "question_id": "dev-patient-06-q02", "patient_id": "dev-patient-06", "category": "relatives", "text": "Qui est Jean-Pierre ?", "gold": [["voisin"]], "answerable": true, "reference": ""}
+{"split": "dev", "question_id": "dev-patient-06-q02", "patient_id": "dev-patient-06", "category": "relatives", "text": "Qui est Jean-Pierre ?", "gold": [["voisin"], ["voisine"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-06-q03", "patient_id": "dev-patient-06", "category": "routines", "text": "Quel jour est-ce que je vais à l'atelier chant ?", "gold": [["mardi"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-06-q04", "patient_id": "dev-patient-06", "category": "routines", "text": "Quel jour Claire vient-elle déjeuner ?", "gold": [["dimanche"]], "answerable": true, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-06-q05", "patient_id": "dev-patient-06", "category": "routines", "text": "Quels jours vient Karim ?", "gold": [["lundi", "vendredi"]], "answerable": true, "reference": ""}
@@ -138,7 +138,7 @@
 {"split": "dev", "question_id": "dev-patient-06-q17", "patient_id": "dev-patient-06", "category": "unanswerable", "text": "Comment s'appelle mon arrière-petite-fille ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-06-q18", "patient_id": "dev-patient-06", "category": "unanswerable", "text": "Où est mon chapeau ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "dev", "question_id": "dev-patient-06-q19", "patient_id": "dev-patient-06", "category": "unanswerable", "text": "Quel médicament est-ce que je prends à midi ?", "gold": [], "answerable": false, "reference": ""}
-{"split": "heldout", "question_id": "heldout-patient-00-q00", "patient_id": "heldout-patient-00", "category": "relatives", "text": "Qui est Bernard ?", "gold": [["voisin"]], "answerable": true, "reference": ""}
+{"split": "heldout", "question_id": "heldout-patient-00-q00", "patient_id": "heldout-patient-00", "category": "relatives", "text": "Qui est Bernard ?", "gold": [["voisin"], ["voisine"]], "answerable": true, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-00-q01", "patient_id": "heldout-patient-00", "category": "relatives", "text": "Comment s'appelle la personne qui m'aide à la maison ?", "gold": [["Sophie"]], "answerable": true, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-00-q02", "patient_id": "heldout-patient-00", "category": "relatives", "text": "Qui arrose mes plantes ?", "gold": [["Bernard"]], "answerable": true, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-00-q03", "patient_id": "heldout-patient-00", "category": "routines", "text": "Quel jour Brigitte vient-elle déjeuner ?", "gold": [["dimanche"]], "answerable": true, "reference": ""}
@@ -179,7 +179,7 @@
 {"split": "heldout", "question_id": "heldout-patient-01-q18", "patient_id": "heldout-patient-01", "category": "unanswerable", "text": "Quel est le numéro de téléphone de mon fils ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-01-q19", "patient_id": "heldout-patient-01", "category": "unanswerable", "text": "Où est mon carnet d'adresses ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-02-q00", "patient_id": "heldout-patient-02", "category": "relatives", "text": "Comment s'appelle la personne qui m'aide à la maison ?", "gold": [["Karim"]], "answerable": true, "reference": ""}
-{"split": "heldout", "question_id": "heldout-patient-02-q01", "patient_id": "heldout-patient-02", "category": "relatives", "text": "Qui est Ginette ?", "gold": [["voisin"]], "answerable": true, "reference": ""}
+{"split": "heldout", "question_id": "heldout-patient-02-q01", "patient_id": "heldout-patient-02", "category": "relatives", "text": "Qui est Ginette ?", "gold": [["voisin"], ["voisine"]], "answerable": true, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-02-q02", "patient_id": "heldout-patient-02", "category": "relatives", "text": "Qui est Karim ?", "gold": [["aide"]], "answerable": true, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-02-q03", "patient_id": "heldout-patient-02", "category": "routines", "text": "Quel soir mon fils me téléphone-t-il ?", "gold": [["mercredi"]], "answerable": true, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-02-q04", "patient_id": "heldout-patient-02", "category": "routines", "text": "Quel jour Véronique vient-elle déjeuner ?", "gold": [["samedi"]], "answerable": true, "reference": ""}
@@ -259,7 +259,7 @@
 {"split": "heldout", "question_id": "heldout-patient-05-q18", "patient_id": "heldout-patient-05", "category": "unanswerable", "text": "Quel médicament est-ce que je prends à midi ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-05-q19", "patient_id": "heldout-patient-05", "category": "unanswerable", "text": "Qui ai-je vu hier soir après le dîner ?", "gold": [], "answerable": false, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-06-q00", "patient_id": "heldout-patient-06", "category": "relatives", "text": "Comment s'appelle ma fille ?", "gold": [["Valérie"]], "answerable": true, "reference": ""}
-{"split": "heldout", "question_id": "heldout-patient-06-q01", "patient_id": "heldout-patient-06", "category": "relatives", "text": "Qui est Jean-Pierre ?", "gold": [["voisin"]], "answerable": true, "reference": ""}
+{"split": "heldout", "question_id": "heldout-patient-06-q01", "patient_id": "heldout-patient-06", "category": "relatives", "text": "Qui est Jean-Pierre ?", "gold": [["voisin"], ["voisine"]], "answerable": true, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-06-q02", "patient_id": "heldout-patient-06", "category": "relatives", "text": "Comment s'appelle mon fils ?", "gold": [["Pascal"]], "answerable": true, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-06-q03", "patient_id": "heldout-patient-06", "category": "routines", "text": "Quels jours vient Élodie ?", "gold": [["mercredi", "jeudi"]], "answerable": true, "reference": ""}
 {"split": "heldout", "question_id": "heldout-patient-06-q04", "patient_id": "heldout-patient-06", "category": "routines", "text": "Quel jour Valérie vient-elle déjeuner ?", "gold": [["samedi"]], "answerable": true, "reference": ""}

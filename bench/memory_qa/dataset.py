@@ -160,7 +160,7 @@ def build_case(index: int, split: str) -> PatientCase:
         RoutineProfile("evening_meds", "Médicament du soir", f"Tous les jours à {hour_text(evening_hour)}", f"Prendre la {evening_drug} après le dîner.", place_id="kitchen"),
         RoutineProfile("aide_visit", f"Passage de {aide.split()[0]}", f"Le {_WEEKDAYS[aide_days[0]]} et le {_WEEKDAYS[aide_days[1]]} à {hour_text(aide_hour)}", f"{aide}, aide à domicile, vient pour le ménage et les courses."),
         RoutineProfile("nurse_visit", f"Passage de {nurse.split()[0]}", f"Tous les jours à {hour_text(nurse_hour)}", f"{nurse} passe pour les soins infirmiers."),
-        RoutineProfile("activity", activity[0].upper() + activity[1:], f"Le {activity_day} à {hour_text(activity_hour)}", f"Vous allez à {activity} à {activity_place}.", place_id="activity_place"),
+        RoutineProfile("activity", activity[0].upper() + activity[1:], f"Le {activity_day} à {hour_text(activity_hour)}", f"Vous allez {'au ' + activity[3:] if activity.startswith('le ') else 'à ' + activity} à {activity_place}.", place_id="activity_place"),
         RoutineProfile("son_call", f"Appel de {son}", "Le mercredi à 19h", f"{son} téléphone pour prendre des nouvelles."),
     )
     episodes = [
@@ -226,6 +226,7 @@ def build_case(index: int, split: str) -> PatientCase:
         groups = tuple(tuple(g) if isinstance(g, (tuple, list)) else (g,) for g in gold)
         case.questions.append(Question(f"{patient_id}-q{len(case.questions):02d}", patient_id, category, text, groups, answerable, reference))
 
+    to_activity = "au " + activity[3:] if activity.startswith("le ") else "à " + activity
     pool = []
     # Relatives
     pool += [
@@ -234,7 +235,7 @@ def build_case(index: int, split: str) -> PatientCase:
         ("relatives", "Comment s'appelle mon petit-fils ?", [grandson]),
         ("relatives", "Quel est le prénom de ma petite-fille ?", [granddaughter]),
         ("relatives", f"Qui est {aide.split()[0]} ?", ["aide"]),
-        ("relatives", f"Qui est {neighbour.split()[0]} ?", ["voisin"]),
+        ("relatives", f"Qui est {neighbour.split()[0]} ?", ["voisin", "voisine"]),
         ("relatives", "Comment s'appelle la personne qui m'aide à la maison ?", [aide.split()[0]]),
         ("relatives", "Qui arrose mes plantes ?", [neighbour.split()[0]]),
         ("relatives", f"Qui est {grandson} ?", ["petit-fils"]),
@@ -243,7 +244,7 @@ def build_case(index: int, split: str) -> PatientCase:
     pool += [
         ("routines", f"Qui vient déjeuner avec moi le {lunch_day} ?", [daughter]),
         ("routines", f"Quel jour {daughter} vient-elle déjeuner ?", [lunch_day]),
-        ("routines", f"Quel jour est-ce que je vais à {activity} ?", [activity_day]),
+        ("routines", f"Quel jour est-ce que je vais {to_activity} ?", [activity_day]),
         ("routines", f"Où a lieu {activity} ?", [activity_place.split()[-1]]),
         ("routines", f"À quelle heure passe {nurse.split()[0]} ?", [hour_text(nurse_hour)]),
         ("routines", f"Quels jours vient {aide.split()[0]} ?", [(_WEEKDAYS[aide_days[0]], _WEEKDAYS[aide_days[1]])]),
