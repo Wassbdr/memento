@@ -11,13 +11,14 @@ from .semantic import SemanticSearchHit
 from .sync_types import MemoryContextHit, MemoryRecall, MemoryScoreBreakdown
 from .temporal import (
     days_since_date,
+    minutes_until_next_occurrence,
     recency_bonus,
     routine_temporal_label,
     routine_time_bonus,
     validation_staleness_penalty,
-    minutes_until_next_occurrence,
 )
 from .weighting import ResolvedWeightProfile, resolve_weight_profile
+
 _TRUSTED_PERSON_EMOTIONAL_THRESHOLD = 0.75
 
 

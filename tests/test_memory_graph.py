@@ -1,3 +1,5 @@
+from memory_fixtures import build_snapshot
+
 from memento.memory import (
     MemoryNode,
     MemoryRelation,
@@ -5,8 +7,6 @@ from memento.memory import (
     build_memory_graph,
     default_memory_schema,
 )
-
-from memory_fixtures import build_snapshot
 
 
 def test_default_memory_schema_exports_neo4j_constraints() -> None:

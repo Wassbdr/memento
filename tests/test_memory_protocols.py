@@ -1,6 +1,6 @@
-from memento.memory import MemoryDocumentProjector, MemorySyncEngine, SemanticSearchHit, build_memory_graph
-
 from memory_fixtures import build_snapshot
+
+from memento.memory import MemoryDocumentProjector, MemorySyncEngine, SemanticSearchHit, build_memory_graph
 
 
 class DuckTypedGraphStore:

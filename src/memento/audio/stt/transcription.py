@@ -13,7 +13,6 @@ from typing import Protocol
 from .io import write_wav_file
 from .vad import EnergyVAD, SpeechSegment
 
-
 DEFAULT_WHISPER_MODEL_NAME = "large-v3"
 CUDA_RUNTIME_ERROR_MARKERS = (
     "attempting to deserialize object on a cuda device",

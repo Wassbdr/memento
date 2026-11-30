@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "showcase/**"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uvx ruff@0.14.6 check .
+
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install with CPU torch
+        run: |
+          uv venv
+          uv pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --no-sources -e ".[memory-backends]" pytest
+      - name: Unit tests
+        run: .venv/bin/python -m pytest -q
+
+  stack:
+    # Real Neo4j + ChromaDB + Ollama; run on demand because it pulls images and a model.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: |
+          uv venv
+          uv pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+          uv pip install --no-sources -e ".[memory-backends]" pytest
+      - run: docker compose up -d && docker compose exec -T ollama ollama pull qwen2.5:0.5b
+      - run: MEMENTO_STACK_TESTS=1 .venv/bin/python -m pytest -m stack -q

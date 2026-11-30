@@ -12,7 +12,6 @@ from time import perf_counter
 from typing import Protocol
 import wave
 
-
 DEFAULT_QWEN_TTS_MODEL_NAME = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
 DEFAULT_QWEN_TTS_LANGUAGE = "French"
 DEFAULT_QWEN_TTS_SPEAKER = "Vivian"

@@ -409,11 +409,10 @@ _COMMON_NON_FACT_TOKENS = {
     "tout", "toujours", "tres",
     "venir", "voir", "voici", "voila", "votre", "vouloir", "voulez", "vous",
     # Mots grammaticaux communs
-    "avec", "cette", "chose", "dont", "leur",
-    "vient", "viens",
+    "avec", "cette", "chose", "dont", "vient", "viens",
     # Adverbes et conjonctions
-    "apres", "avant", "depuis", "encore", "jamais", "maintenant",
-    "parfois", "souvent", "toujours", "trop",
+    "apres", "avant", "depuis", "jamais", "maintenant",
+    "parfois", "souvent", "trop",
     # Formules de reassurance
     "rassurant", "rassurante", "rassurants", "rassure", "sente", "tranquille",
     # Elisions francaises

@@ -1,6 +1,6 @@
 import base64
-import sys
 from pathlib import Path
+import sys
 
 from memento.audio import (
     DEFAULT_QWEN_TTS_LANGUAGE,
