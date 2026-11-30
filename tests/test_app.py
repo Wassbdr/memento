@@ -9,7 +9,7 @@ import pytest
 pytest.importorskip("cv2")
 pytest.importorskip("cryptography")
 
-from memento.app import NOBODY_TEXT, UNKNOWN_PERSON_TEXT, Memento  # noqa: E402
+from memento.app import NOBODY_RECENT_TEXT, NOBODY_TEXT, UNKNOWN_PERSON_TEXT, Memento  # noqa: E402
 from memento.cli import main  # noqa: E402
 from memento.demo import scenes  # noqa: E402
 from memento.device import replay_device  # noqa: E402
@@ -45,6 +45,13 @@ def test_replay_whispers_only_for_enrolled_people_and_answers_from_events(home) 
     assert memento.ask("Qui ai-je vu hier ?", now=now).abstained
     assert memento.ask("Qui est-ce ?").text == "C'est Sylvie, ta fille."
     assert all(event["kind"] != "unknown_person_seen" for event in memento.recognition_log())
+    last_frame = datetime.fromtimestamp(START + len(frames) / 2.0)
+    # The stranger of the replay came after Hugo and before Sylvie: only enrolled people are ever named.
+    assert memento.ask("Qui c'était ?", now=last_frame).text == "C'était Sylvie Garnier, votre fille."
+    heard: list[str] = []
+    assert memento.ask_stream("C'était qui ?", heard.append, now=last_frame).text == heard[0]
+    late = memento.ask("Qui c'était ?", now=now)
+    assert late.abstained and late.text == NOBODY_RECENT_TEXT
     memento.close()
 
 

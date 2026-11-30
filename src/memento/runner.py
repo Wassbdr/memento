@@ -143,15 +143,15 @@ class Runner:
         if len(question) < 3:
             return None
         self._on_event("heard", question)
-        answer = self.memento.ask(question, now=now)
-        answered = perf_counter() - started
-        first_audio = None
-        from memento.audio.fast import split_sentences
+        marks: list[float] = []
 
-        for sentence in split_sentences(answer.text):
-            synthesis = self.say(sentence)
-            if first_audio is None:
-                first_audio = answered + synthesis
+        def speak(clause: str) -> None:
+            before = perf_counter() - started
+            marks.append(before + self.say(clause))  # when the samples of this clause reach the sink
+
+        answer = self.memento.ask_stream(question, speak, now=now)
+        answered = perf_counter() - started
+        first_audio = marks[0] if marks else None
         utterance = Utterance(question, answer.text, answer.abstained, stt, answered - stt, first_audio or answered, perf_counter() - started)
         self.report.utterances.append(utterance)
         return utterance

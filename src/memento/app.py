@@ -18,7 +18,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Sequence
 from dataclasses import asdict, replace
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 import os
 from pathlib import Path
@@ -36,6 +36,9 @@ UNKNOWN_PERSON_TEXT = "Je ne reconnais pas cette personne."
 NOBODY_TEXT = "Je ne vois personne devant vous."
 
 _WHO_IS_THIS = re.compile(r"\b(qui est[- ]ce|c'est qui|qui est (la|devant moi|cette personne|ce monsieur|cette dame)|qui me parle)\b")
+_WHO_WAS_THAT = re.compile(r"\b(qui c'etait|c'etait qui|qui etait[- ]ce|qui etait (la|cette personne|ce monsieur|cette dame)|qui vient de (passer|partir|sortir))\b")
+RECENT_PERSON_SECONDS = 900.0
+NOBODY_RECENT_TEXT = "Je n'ai reconnu personne ces dernières minutes."
 _WHERE_AM_I = re.compile(r"\b(ou suis[- ]je|ou est[- ]ce que je suis|dans quelle piece suis[- ]je)\b")
 
 
@@ -59,6 +62,28 @@ def ollama_generate(model: str = DEFAULT_LLM_MODEL, *, base_url: str | None = No
     return generate
 
 
+def ollama_generate_stream(model: str = DEFAULT_LLM_MODEL, *, base_url: str | None = None, max_tokens: int = 96) -> Callable[[list[dict]], Iterator[str]]:
+    """Same request as `ollama_generate`, yielding the pieces of the reply as Ollama writes them."""
+
+    base_url = (base_url or os.getenv("MEMENTO_OLLAMA_URL") or "http://127.0.0.1:11434").rstrip("/")
+
+    def generate(messages: list[dict]) -> Iterator[str]:
+        payload = {
+            "model": model,
+            "messages": messages,
+            "stream": True,
+            "keep_alive": "30m",
+            "options": {"temperature": 0.0, "seed": 0, "num_predict": max_tokens},
+        }
+        request = urllib.request.Request(f"{base_url}/api/chat", json.dumps(payload).encode(), {"Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=120) as response:
+            for line in response:
+                if line.strip():
+                    yield json.loads(line).get("message", {}).get("content", "")
+
+    return generate
+
+
 class Memento:
     """Local assistant state for one patient."""
 
@@ -68,6 +93,7 @@ class Memento:
         *,
         snapshot: PatientMemorySnapshot | None = None,
         generate: Callable[[list[dict]], str] | None = None,
+        generate_stream: Callable[[list[dict]], Iterator[str]] | None = None,
         embed_model: object | None = None,
         grounded_config: GroundedConfig | None = None,
         whisper_frames: int = 4,
@@ -85,6 +111,8 @@ class Memento:
         else:
             self._snapshot = PatientMemorySnapshot(patient=PatientProfile("patient", "Patient"))
         self._generate = generate or ollama_generate()
+        # An injected `generate` without a stream answers in one piece: no early first clause, same guards.
+        self._generate_stream = generate_stream or (ollama_generate_stream() if generate is None else lambda messages: iter([self._generate(messages)]))
         self._embed_model = embed_model
         self._grounded_config = grounded_config
         self._whisper_options = {"min_frames": whisper_frames, "cooldown_seconds": whisper_cooldown_seconds}
@@ -244,27 +272,41 @@ class Memento:
 
         return engine.sync_snapshot(self.memory())
 
-    def ask(self, question: str, *, now: datetime | None = None) -> GroundedAnswer:
-        """Answer from memory, or say that the information is not there."""
-
-        now = now or datetime.now()
+    def _live_answer(self, question: str, now: datetime) -> GroundedAnswer | None:
         folded = fold(question)
         if _WHO_IS_THIS.search(folded):
             return self._who_is_this()
+        if _WHO_WAS_THAT.search(folded):
+            return self._who_was_that(now)
         if _WHERE_AM_I.search(folded) and self._chain is not None and self._chain.current_place is not None:
             return GroundedAnswer(f"Vous êtes dans {self._chain.current_place.label}.", False, "live_place")
         if self._answerer is None:
             self._answerer = GroundedAnswerer(
                 self.memory(), generate=self._generate, embed_model=self._embed_model, config=self._grounded_config
             )
-        return self._answerer.answer(question, now=now)
+        return None
 
-    def ask_stream(self, question: str, *, now: datetime | None = None) -> Iterator[str]:
-        """Answer sentence by sentence, for speech. The guards run on the full answer first."""
+    def ask(self, question: str, *, now: datetime | None = None) -> GroundedAnswer:
+        """Answer from memory, or say that the information is not there."""
 
-        from memento.audio.fast import split_sentences
+        now = now or datetime.now()
+        return self._live_answer(question, now) or self._answerer.answer(question, now=now)
 
-        yield from split_sentences(self.ask(question, now=now).text)
+    def ask_stream(self, question: str, on_clause: Callable[[str], None], *, now: datetime | None = None) -> GroundedAnswer:
+        """Like `ask`, for speech: `on_clause` gets the first clause while the model writes the rest.
+
+        See `GroundedAnswerer.answer_stream` for what happens when the guards refuse the complete answer.
+        """
+
+        from memento.conversation.grounded import split_clauses
+
+        now = now or datetime.now()
+        live = self._live_answer(question, now)
+        if live is not None:
+            for piece in split_clauses(live.text):
+                on_clause(piece)
+            return live
+        return self._answerer.answer_stream(question, self._generate_stream, on_clause, now=now)
 
     def _who_is_this(self) -> GroundedAnswer:
         from memento.vision import whisper_text
@@ -280,6 +322,25 @@ class Memento:
             person = self.chain.gallery.get(face.person_id)
             parts.append(whisper_text(person.name, person.relationship))
         return GroundedAnswer(" ".join(parts), False, "live_face")
+
+    def _who_was_that(self, now: datetime) -> GroundedAnswer:
+        """The enrolled person seen last, within the last 15 minutes. People who are not enrolled stay unnamed."""
+
+        from memento.vision.events import PERSON_SEEN
+
+        if not self.events_path.exists() and self._chain is None:
+            return GroundedAnswer(NOBODY_RECENT_TEXT, True, "no_recent_person")
+        recent = [
+            event
+            for event in self.chain.event_log.events(kind=PERSON_SEEN, since=now - timedelta(seconds=RECENT_PERSON_SECONDS))
+            if event.started_at <= now and self.chain.gallery.get(event.subject_id) is not None
+        ]
+        if not recent:
+            return GroundedAnswer(NOBODY_RECENT_TEXT, True, "no_recent_person")
+        person = self.chain.gallery.get(max(recent, key=lambda event: event.ended_at).subject_id)
+        relationship = person.relationship.split(" ", 1)[1] if person.relationship.split(" ", 1)[0] in ("son", "sa", "ses") and " " in person.relationship else person.relationship
+        text = f"C'était {person.name}, votre {relationship}." if relationship else f"C'était {person.name}."
+        return GroundedAnswer(text, False, "recent_person")
 
     # ------------------------------------------------------------------ storage
     def _set_snapshot(self, snapshot: PatientMemorySnapshot) -> None:
@@ -297,4 +358,4 @@ class Memento:
             self._chain.event_log.close()
 
 
-__all__ = ["ABSTENTION_TEXT", "DEFAULT_HOME", "NOBODY_TEXT", "UNKNOWN_PERSON_TEXT", "Memento", "ollama_generate"]
+__all__ = ["ABSTENTION_TEXT", "DEFAULT_HOME", "NOBODY_TEXT", "UNKNOWN_PERSON_TEXT", "Memento", "ollama_generate", "ollama_generate_stream"]
