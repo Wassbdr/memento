@@ -142,6 +142,7 @@ class GroundedConfig:
     constraint_guard: bool = True
     novelty_guard: bool = True
     direct_sightings: bool = True
+    direct_identity: bool = True
     second_person: bool = True
     novelty_ratio: float = 0.34
     abstain_instruction: bool = True
@@ -441,6 +442,13 @@ class GroundedAnswerer:
                 listed = people[0] if len(people) == 1 else ", ".join(people[:-1]) + " et " + people[-1]
                 label = period.label.replace("apres-midi", "après-midi")
                 return GroundedAnswer(f"{label[0].upper()}{label[1:]}, vous avez vu {listed}.", False, "direct_sightings", tuple(seen))
+        if config.direct_identity and (asked := _WHO_IS.match(fold(question))):
+            named = [
+                f for f in self._index.facts
+                if f.kind == "person" and asked.group(1) in {fold(name) for name in (f.text.split(" est votre ")[0], *f.aliases[1:])}
+            ]
+            if len(named) == 1:
+                return GroundedAnswer(named[0].text, False, "direct_identity", (named[0],))
         if config.unknown_term_gate:
             unknown = self.unknown_terms(question)
             if unknown:
@@ -489,6 +497,7 @@ class GroundedAnswerer:
         return novel, grounded
 
 
+_WHO_IS = re.compile(r"^\s*qui est ([^?]+?)\s*\??\s*$")
 _WHO_SEEN = re.compile(r"\bqui\b.*\b(vu|vue|vus|rencontre|croise)\b|\bqui est (venu|passe)\b")
 _SEEN_WHO = re.compile(r"vous avez vu (.+?)(?: dans [^.,]+)?\.")
 _SECOND_PERSON = (
