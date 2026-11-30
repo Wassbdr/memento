@@ -1,0 +1,633 @@
+{
+ "llm": "qwen2.5:1.5b",
+ "stt": "faster-whisper small",
+ "tts": "kokoro",
+ "morning": "2026-11-30T09:00:00",
+ "asked_at": "2026-11-30T15:00:00",
+ "frames": [
+  {
+   "caption": "cuisine, pilulier sur la table",
+   "faces": [],
+   "place": "la cuisine",
+   "objects": [
+    "votre pilulier bleu"
+   ],
+   "whispers": [],
+   "events": [
+    {
+     "kind": "place_entered",
+     "label": "la cuisine"
+    },
+    {
+     "kind": "object_seen",
+     "label": "votre pilulier bleu"
+    }
+   ],
+   "ms": 47.5
+  },
+  {
+   "caption": "cuisine, pilulier sur la table",
+   "faces": [],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 4.3
+  },
+  {
+   "caption": "cuisine, pilulier sur la table",
+   "faces": [],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 4.2
+  },
+  {
+   "caption": "cuisine, pilulier sur la table",
+   "faces": [],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 4.1
+  },
+  {
+   "caption": "le petit-fils entre",
+   "faces": [
+    {
+     "box": [
+      273.2,
+      145.9,
+      91.0,
+      120.9
+     ],
+     "name": null,
+     "stable": false,
+     "score": 0.967
+    }
+   ],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 53.7
+  },
+  {
+   "caption": "le petit-fils entre",
+   "faces": [
+    {
+     "box": [
+      277.6,
+      144.9,
+      88.4,
+      121.4
+     ],
+     "name": null,
+     "stable": false,
+     "score": 0.973
+    }
+   ],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 24.9
+  },
+  {
+   "caption": "le petit-fils entre",
+   "faces": [
+    {
+     "box": [
+      271.2,
+      150.3,
+      88.0,
+      121.9
+     ],
+     "name": "Hugo Garnier",
+     "stable": true,
+     "score": 0.979
+    }
+   ],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [],
+   "events": [
+    {
+     "kind": "person_seen",
+     "label": "Hugo Garnier"
+    }
+   ],
+   "ms": 28.1
+  },
+  {
+   "caption": "le petit-fils entre",
+   "faces": [
+    {
+     "box": [
+      271.5,
+      146.8,
+      89.9,
+      121.1
+     ],
+     "name": "Hugo Garnier",
+     "stable": true,
+     "score": 0.982
+    }
+   ],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [
+    "C'est Hugo, ton petit-fils."
+   ],
+   "events": [],
+   "ms": 21.2
+  },
+  {
+   "caption": "le petit-fils entre",
+   "faces": [
+    {
+     "box": [
+      278.7,
+      155.4,
+      88.5,
+      116.9
+     ],
+     "name": "Hugo Garnier",
+     "stable": true,
+     "score": 0.981
+    }
+   ],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 58.6
+  },
+  {
+   "caption": "le petit-fils entre",
+   "faces": [
+    {
+     "box": [
+      278.6,
+      153.9,
+      88.9,
+      116.7
+     ],
+     "name": "Hugo Garnier",
+     "stable": true,
+     "score": 0.977
+    }
+   ],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 11.0
+  },
+  {
+   "caption": "le petit-fils entre",
+   "faces": [
+    {
+     "box": [
+      274.8,
+      149.1,
+      90.3,
+      119.1
+     ],
+     "name": "Hugo Garnier",
+     "stable": true,
+     "score": 0.977
+    }
+   ],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 10.9
+  },
+  {
+   "caption": "le petit-fils entre",
+   "faces": [
+    {
+     "box": [
+      276.6,
+      146.7,
+      91.9,
+      117.9
+     ],
+     "name": "Hugo Garnier",
+     "stable": true,
+     "score": 0.975
+    }
+   ],
+   "place": "la cuisine",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 12.1
+  },
+  {
+   "caption": "salon, clés sur la table",
+   "faces": [],
+   "place": "le salon",
+   "objects": [
+    "vos clés"
+   ],
+   "whispers": [],
+   "events": [
+    {
+     "kind": "place_entered",
+     "label": "le salon"
+    },
+    {
+     "kind": "object_seen",
+     "label": "vos clés"
+    }
+   ],
+   "ms": 33.1
+  },
+  {
+   "caption": "salon, clés sur la table",
+   "faces": [],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 4.0
+  },
+  {
+   "caption": "salon, clés sur la table",
+   "faces": [],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 3.7
+  },
+  {
+   "caption": "salon, clés sur la table",
+   "faces": [],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 3.6
+  },
+  {
+   "caption": "une personne non enrôlée",
+   "faces": [
+    {
+     "box": [
+      273.3,
+      150.7,
+      91.2,
+      119.5
+     ],
+     "name": null,
+     "stable": false,
+     "score": 0.294
+    }
+   ],
+   "place": "le salon",
+   "objects": [
+    "vos clés"
+   ],
+   "whispers": [],
+   "events": [],
+   "ms": 47.0
+  },
+  {
+   "caption": "une personne non enrôlée",
+   "faces": [
+    {
+     "box": [
+      276.1,
+      154.1,
+      88.5,
+      116.4
+     ],
+     "name": null,
+     "stable": false,
+     "score": 0.278
+    }
+   ],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 11.2
+  },
+  {
+   "caption": "une personne non enrôlée",
+   "faces": [
+    {
+     "box": [
+      272.9,
+      150.0,
+      89.9,
+      121.1
+     ],
+     "name": null,
+     "stable": false,
+     "score": 0.276
+    }
+   ],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 10.9
+  },
+  {
+   "caption": "une personne non enrôlée",
+   "faces": [
+    {
+     "box": [
+      276.1,
+      152.4,
+      89.4,
+      119.2
+     ],
+     "name": null,
+     "stable": false,
+     "score": 0.273
+    }
+   ],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 11.1
+  },
+  {
+   "caption": "une personne non enrôlée",
+   "faces": [
+    {
+     "box": [
+      270.2,
+      147.7,
+      90.5,
+      119.8
+     ],
+     "name": null,
+     "stable": false,
+     "score": 0.273
+    }
+   ],
+   "place": "le salon",
+   "objects": [
+    "vos clés"
+   ],
+   "whispers": [],
+   "events": [],
+   "ms": 41.4
+  },
+  {
+   "caption": "une personne non enrôlée",
+   "faces": [
+    {
+     "box": [
+      280.7,
+      154.2,
+      89.0,
+      119.4
+     ],
+     "name": null,
+     "stable": false,
+     "score": 0.27
+    }
+   ],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 12.8
+  },
+  {
+   "caption": "la fille arrive",
+   "faces": [
+    {
+     "box": [
+      273.2,
+      149.0,
+      92.1,
+      120.2
+     ],
+     "name": null,
+     "stable": false,
+     "score": 0.974
+    }
+   ],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 11.4
+  },
+  {
+   "caption": "la fille arrive",
+   "faces": [
+    {
+     "box": [
+      274.7,
+      153.7,
+      97.1,
+      116.9
+     ],
+     "name": null,
+     "stable": false,
+     "score": 0.971
+    }
+   ],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 12.8
+  },
+  {
+   "caption": "la fille arrive",
+   "faces": [
+    {
+     "box": [
+      272.9,
+      153.7,
+      91.1,
+      114.9
+     ],
+     "name": "Sylvie Garnier",
+     "stable": true,
+     "score": 0.973
+    }
+   ],
+   "place": "le salon",
+   "objects": [
+    "vos clés"
+   ],
+   "whispers": [],
+   "events": [
+    {
+     "kind": "person_seen",
+     "label": "Sylvie Garnier"
+    }
+   ],
+   "ms": 62.0
+  },
+  {
+   "caption": "la fille arrive",
+   "faces": [
+    {
+     "box": [
+      272.9,
+      154.0,
+      91.9,
+      115.6
+     ],
+     "name": "Sylvie Garnier",
+     "stable": true,
+     "score": 0.973
+    }
+   ],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [
+    "C'est Sylvie, ta fille."
+   ],
+   "events": [],
+   "ms": 12.0
+  },
+  {
+   "caption": "la fille arrive",
+   "faces": [
+    {
+     "box": [
+      273.9,
+      153.7,
+      91.1,
+      116.7
+     ],
+     "name": "Sylvie Garnier",
+     "stable": true,
+     "score": 0.972
+    }
+   ],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 21.4
+  },
+  {
+   "caption": "la fille arrive",
+   "faces": [
+    {
+     "box": [
+      277.0,
+      144.5,
+      94.6,
+      117.5
+     ],
+     "name": "Sylvie Garnier",
+     "stable": true,
+     "score": 0.976
+    }
+   ],
+   "place": "le salon",
+   "objects": [],
+   "whispers": [],
+   "events": [],
+   "ms": 11.2
+  }
+ ],
+ "turns": [
+  {
+   "question": "Qui ai-je vu ce matin ?",
+   "heard": "Qui est-je vu ce matin?",
+   "answer": "Ce matin, vous avez vu Hugo Garnier, votre petit-fils et Sylvie Garnier, votre fille.",
+   "abstained": false,
+   "reason": "direct_sightings",
+   "facts": [
+    "Le 30 novembre 2026 à 9h00 (matin), vous avez vu Hugo Garnier, votre petit-fils dans la cuisine.",
+    "Le 30 novembre 2026 à 9h00 (matin), vous avez vu Sylvie Garnier, votre fille dans le salon."
+   ],
+   "stt": 0.391,
+   "answer_stage": 0.0,
+   "tts": 1.178,
+   "first_audio": 1.569,
+   "round_trip": 1.569
+  },
+  {
+   "question": "Où se trouvent mes clés ?",
+   "heard": "où se trouvent mes clés",
+   "answer": "Vos clés sont dans le salon.",
+   "abstained": false,
+   "reason": "",
+   "facts": [
+    "Vos clés sont dans le salon (dernière observation le 30 novembre 2026 à 9h00 (matin))."
+   ],
+   "stt": 0.345,
+   "answer_stage": 0.773,
+   "tts": 0.415,
+   "first_audio": 1.532,
+   "round_trip": 1.532
+  },
+  {
+   "question": "Comment s'appelle mon petit-fils ?",
+   "heard": "Comment s'appelle mon petit-fils?",
+   "answer": "Hugo Garnier.",
+   "abstained": false,
+   "reason": "",
+   "facts": [
+    "Hugo Garnier est votre petit-fils. Fils de Philippe, étudiant, passe le mercredi après les cours.",
+    "Le 30 novembre 2026 à 9h00 (matin), vous avez vu Hugo Garnier, votre petit-fils dans la cuisine."
+   ],
+   "stt": 0.311,
+   "answer_stage": 0.9,
+   "tts": 0.272,
+   "first_audio": 1.483,
+   "round_trip": 1.483
+  },
+  {
+   "question": "Quel est le numéro de téléphone de mon médecin ?",
+   "heard": "Quel est le numéro de téléphone de mon médecin ?",
+   "answer": "Je ne sais pas, je n'ai pas cette information en mémoire.",
+   "abstained": true,
+   "reason": "unknown_terms:numero,medecin",
+   "facts": [
+    "Philippe Garnier est votre fils. Habite loin et téléphone le jeudi soir."
+   ],
+   "stt": 0.326,
+   "answer_stage": 0.0,
+   "tts": 1.276,
+   "first_audio": 1.602,
+   "round_trip": 1.602
+  }
+ ],
+ "log": [
+  {
+   "kind": "place_entered",
+   "label": "la cuisine"
+  },
+  {
+   "kind": "object_seen",
+   "label": "votre pilulier bleu"
+  },
+  {
+   "kind": "person_seen",
+   "label": "Hugo Garnier"
+  },
+  {
+   "kind": "place_entered",
+   "label": "le salon"
+  },
+  {
+   "kind": "object_seen",
+   "label": "vos clés"
+  },
+  {
+   "kind": "person_seen",
+   "label": "Sylvie Garnier"
+  }
+ ]
+}

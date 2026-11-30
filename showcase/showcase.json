@@ -1,18 +1,20 @@
 {
   "slug": "memento",
   "title": "Memento",
-  "tagline": "A local, screen-free voice assistant that answers a person with Alzheimer's disease from their own memory graph.",
-  "problem": "People with Alzheimer's disease ask the same orienting questions many times a day: who is coming, where am I, who is this person. Generic assistants do not know their family or routines, and a wrong answer is worse than none.",
-  "approach": "Caregivers fill a personal knowledge graph (relatives, places, routines, dated memories) stored in Neo4j and indexed in ChromaDB. A spoken question is transcribed by Whisper, the graph and vector stores return the relevant memories with an explainable clinical score, a small local LLM answers from that context only, a grounding guard rejects unsupported names, and Qwen3-TTS speaks the answer.",
+  "tagline": "A local voice memory assistant for people with Alzheimer's disease that recognises consenting relatives and answers from a personal memory graph.",
+  "problem": "People with Alzheimer's disease ask the same orienting questions many times a day: who is this, who came this morning, where are my keys. Generic assistants do not know their family, and a confident wrong answer or a stranger named as a relative harms the patient.",
+  "approach": "A CPU recognition chain (YuNet, SFace, MobileNetV2) turns enrolled relatives, rooms and objects into timestamped events in the patient's memory graph; non-enrolled people stay unknown. A spoken question is transcribed by faster-whisper, answered from retrieved facts by a small local LLM behind grounding guards that abstain when the memory lacks the fact, and spoken by a fast local TTS. A device layer (webcam, replay, WebSocket bridge) keeps the glasses SDK open.",
   "stack": [
     "Python",
+    "OpenCV YuNet + SFace",
     "Neo4j",
     "ChromaDB",
-    "sentence-transformers",
+    "LlamaIndex",
     "Ollama",
     "Qwen2.5",
-    "openai-whisper",
-    "Qwen3-TTS",
+    "faster-whisper",
+    "Kokoro",
+    "WebSocket",
     "Docker Compose",
     "pytest"
   ],
@@ -21,62 +23,148 @@
     "mp4": "showcase/demo.mp4",
     "poster": "showcase/poster.png",
     "kind": "replay",
-    "caption": "Three spoken questions from a fictitious patient: the transcript, the memory graph nodes retrieved from Neo4j/ChromaDB, then the spoken answer, with per-stage CPU timings. Rendered from the run recorded by showcase/make_showcase.sh."
+    "caption": "Replay of a synthetic first-person scenario: enrolled relatives are named once, a non-enrolled person stays unknown, then 4 spoken questions are answered from the recorded events. Rendered from the run recorded by showcase/make_showcase.sh; synthetic faces, fictitious family."
   },
   "reproduce": [
-    "docker compose up -d && docker compose exec ollama ollama pull qwen2.5:0.5b",
-    "uv sync --all-extras",
+    "docker compose up -d ollama && docker compose exec ollama ollama pull qwen2.5:1.5b",
+    "uv sync --extra dev --extra vision --extra bridge --extra voice-fast",
     "bash showcase/make_showcase.sh"
   ],
   "results": [
     {
-      "label": "Answers citing the expected memory (Whisper -> graph RAG -> LLM -> TTS)",
-      "value": "3/3",
-      "command": "bash showcase/make_showcase.sh",
-      "setup": "3 questions on a fictitious patient (seed 7), Intel(R) Xeon(R) Processor, 8 vCPU, 31 GB RAM, no GPU"
+      "label": "Held-out memory QA accuracy, Memento",
+      "value": "89.3% [83.6, 94.3]",
+      "command": "uv run python bench/memory_qa/run.py report --split heldout",
+      "setup": "140 held-out questions on fictitious patients, qwen2.5:1.5b via Ollama for every system, seed 20261130, 95% bootstrap CI, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
     },
     {
-      "label": "Median voice round trip on CPU (STT + retrieval + LLM + TTS)",
-      "value": "15.4 s",
-      "command": "bash showcase/make_showcase.sh",
-      "setup": "3 questions on a fictitious patient (seed 7), Intel(R) Xeon(R) Processor, 8 vCPU, 31 GB RAM, no GPU"
+      "label": "Held-out unsupported-answer rate, Memento",
+      "value": "3.6% [0.7, 7.1]",
+      "command": "uv run python bench/memory_qa/run.py report --split heldout",
+      "setup": "140 held-out questions on fictitious patients, qwen2.5:1.5b via Ollama for every system, seed 20261130, 95% bootstrap CI, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
     },
     {
-      "label": "Median Whisper small transcription",
-      "value": "3.19 s",
-      "command": "bash showcase/make_showcase.sh",
-      "setup": "3 questions on a fictitious patient (seed 7), Intel(R) Xeon(R) Processor, 8 vCPU, 31 GB RAM, no GPU"
+      "label": "Held-out memory QA accuracy, vector RAG reference",
+      "value": "67.1% [59.3, 75.0]",
+      "command": "uv run python bench/memory_qa/run.py report --split heldout",
+      "setup": "140 held-out questions on fictitious patients, qwen2.5:1.5b via Ollama for every system, seed 20261130, 95% bootstrap CI, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
     },
     {
-      "label": "Median Graph RAG retrieval (Neo4j + ChromaDB)",
-      "value": "0.04 s",
-      "command": "bash showcase/make_showcase.sh",
-      "setup": "3 questions on a fictitious patient (seed 7), Intel(R) Xeon(R) Processor, 8 vCPU, 31 GB RAM, no GPU"
+      "label": "Held-out unsupported-answer rate, vector RAG reference",
+      "value": "19.3% [12.9, 26.4]",
+      "command": "uv run python bench/memory_qa/run.py report --split heldout",
+      "setup": "140 held-out questions on fictitious patients, qwen2.5:1.5b via Ollama for every system, seed 20261130, 95% bootstrap CI, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
     },
     {
-      "label": "Median qwen2.5:0.5b answer via Ollama",
+      "label": "Held-out memory QA accuracy, full-context reference",
+      "value": "68.6% [60.7, 75.7]",
+      "command": "uv run python bench/memory_qa/run.py report --split heldout",
+      "setup": "140 held-out questions on fictitious patients, qwen2.5:1.5b via Ollama for every system, seed 20261130, 95% bootstrap CI, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Held-out unsupported-answer rate, full-context reference",
+      "value": "21.4% [15.0, 28.6]",
+      "command": "uv run python bench/memory_qa/run.py report --split heldout",
+      "setup": "140 held-out questions on fictitious patients, qwen2.5:1.5b via Ollama for every system, seed 20261130, 95% bootstrap CI, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Held-out memory QA accuracy, Mem0 reference",
+      "value": "65.7% [57.9, 73.6]",
+      "command": "uv run python bench/memory_qa/run.py report --split heldout",
+      "setup": "140 held-out questions on fictitious patients, qwen2.5:1.5b via Ollama for every system, seed 20261130, 95% bootstrap CI, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Held-out unsupported-answer rate, Mem0 reference",
+      "value": "21.4% [15.0, 28.6]",
+      "command": "uv run python bench/memory_qa/run.py report --split heldout",
+      "setup": "140 held-out questions on fictitious patients, qwen2.5:1.5b via Ollama for every system, seed 20261130, 95% bootstrap CI, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Stranger named as a relative at Memento's TAR, memento",
+      "value": "0.152%",
+      "command": "uv run python bench/face_bench.py report --out bench/results/face_openset.json",
+      "setup": "LFW funneled, 109 held-out identities, 8 enrolled people with 4 photos, 200 trials, seed 20261130, threshold fixed on dev, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Stranger named as a relative at Memento's TAR, sface_plain",
+      "value": "0.484%",
+      "command": "uv run python bench/face_bench.py report --out bench/results/face_openset.json",
+      "setup": "LFW funneled, 109 held-out identities, 8 enrolled people with 4 photos, 200 trials, seed 20261130, threshold fixed on dev, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Stranger named as a relative at Memento's TAR, facenet",
+      "value": "51.505%",
+      "command": "uv run python bench/face_bench.py report --out bench/results/face_openset.json",
+      "setup": "LFW funneled, 109 held-out identities, 8 enrolled people with 4 photos, 200 trials, seed 20261130, threshold fixed on dev, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Stranger named as a relative at Memento's TAR, dlib",
+      "value": "does not reach Memento's TAR",
+      "command": "uv run python bench/face_bench.py report --out bench/results/face_openset.json",
+      "setup": "LFW funneled, 109 held-out identities, 8 enrolled people with 4 photos, 200 trials, seed 20261130, threshold fixed on dev, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Stranger named as a relative at Memento's TAR, insightface",
+      "value": "0.017%",
+      "command": "uv run python bench/face_bench.py report --out bench/results/face_openset.json",
+      "setup": "LFW funneled, 109 held-out identities, 8 enrolled people with 4 photos, 200 trials, seed 20261130, threshold fixed on dev, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Memento TAR at FAR 1e-3, open-set, held-out",
+      "value": "99.7%",
+      "command": "uv run python bench/face_bench.py report --out bench/results/face_openset.json",
+      "setup": "LFW funneled, 109 held-out identities, 8 enrolled people with 4 photos, 200 trials, seed 20261130, threshold fixed on dev, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Median voice round trip on CPU, kokoro",
+      "value": "1.72 s",
+      "command": "uv run python bench/latency.py voice",
+      "setup": "12 spoken questions x 3, faster-whisper small int8, qwen2.5:1.5b, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Median time to first audio on CPU, kokoro",
+      "value": "1.72 s",
+      "command": "uv run python bench/latency.py voice",
+      "setup": "12 spoken questions x 3, faster-whisper small int8, qwen2.5:1.5b, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "UTMOS22 MOS proxy, kokoro",
+      "value": "3.50",
+      "command": "uv run python bench/latency.py voice",
+      "setup": "12 spoken questions x 3, faster-whisper small int8, qwen2.5:1.5b, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Median voice round trip on CPU, piper",
       "value": "1.24 s",
-      "command": "bash showcase/make_showcase.sh",
-      "setup": "3 questions on a fictitious patient (seed 7), Intel(R) Xeon(R) Processor, 8 vCPU, 31 GB RAM, no GPU"
+      "command": "uv run python bench/latency.py voice",
+      "setup": "12 spoken questions x 3, faster-whisper small int8, qwen2.5:1.5b, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
     },
     {
-      "label": "Median Qwen3-TTS 0.6B answer synthesis",
-      "value": "10.94 s",
-      "command": "bash showcase/make_showcase.sh",
-      "setup": "3 questions on a fictitious patient (seed 7), Intel(R) Xeon(R) Processor, 8 vCPU, 31 GB RAM, no GPU"
+      "label": "Median time to first audio on CPU, piper",
+      "value": "1.24 s",
+      "command": "uv run python bench/latency.py voice",
+      "setup": "12 spoken questions x 3, faster-whisper small int8, qwen2.5:1.5b, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
     },
     {
-      "label": "Same answer from stored memory after restarting Neo4j, ChromaDB and Ollama",
-      "value": "pass",
-      "command": "MEMENTO_STACK_TESTS=1 uv run pytest -m stack",
-      "setup": "docker compose restart (16.4 s), fresh clients, seed 7"
+      "label": "UTMOS22 MOS proxy, piper",
+      "value": "3.71",
+      "command": "uv run python bench/latency.py voice",
+      "setup": "12 spoken questions x 3, faster-whisper small int8, qwen2.5:1.5b, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
+    },
+    {
+      "label": "Recognition chain per frame on CPU (median)",
+      "value": "17 ms",
+      "command": "uv run python bench/latency.py face",
+      "setup": "140 synthetic 640x480 frames, faces every frame, scene every 4 frames, Intel Xeon, 8 vCPU, 31 GB RAM, no GPU"
     }
   ],
   "limits": [
-    "CPU-only timings: answer TTS dominates the latency (about 10 s per short sentence).",
-    "qwen2.5:0.5b sometimes adds loosely grounded details; the grounding guard tolerates one unknown token, so small slips (a wrong time) can pass.",
-    "Demo data is a single fictitious patient; no clinical evaluation has been done.",
-    "Live microphone mode and the React runtime are not exercised by the showcase run."
+    "Median time to first audio on CPU meets the 1.5 s target with the optional Piper voice (GPL-3.0 runtime) and misses it with the default Kokoro voice; the local LLM answer stage is the largest part. The 3 s round-trip target is met with both.",
+    "InsightFace buffalo_l (non-commercial weights, benchmark reference only, not shipped) has a lower stranger false identification than Memento at equal TAR. Memento is the lowest among the permissively licensed pipelines measured.",
+    "In low light Memento's TAR at FAR 1e-3 drops to 77%; glasses conditions are simulated on LFW stills, not recorded on glasses.",
+    "Memory QA is measured on a fictitious French set (140 dev and 140 held-out questions) with qwen2.5:1.5b; LongMemEval, LoCoMo, Graphiti/Zep and Letta were not run. Mem0 is run in its raw mode because its extraction returned nothing with this LLM.",
+    "Spoken questions in the demo and the latency benchmark are synthesized; Whisper small mishears some short French questions (\"ai-je\" heard as \"est-je\").",
+    "No smart-glasses SDK is integrated; the bridge is exercised by tests and replay only. No clinical evaluation and no real patient data."
   ],
   "role": "Sole developer.",
   "repo": "https://github.com/Wassbdr/memento"
