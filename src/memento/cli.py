@@ -30,6 +30,9 @@ def _parser() -> argparse.ArgumentParser:
     enrol.add_argument("--consent-by", default="", help="personne qui a donné son consentement (obligatoire pour person)")
     enrol.add_argument("photos", nargs="+", type=Path, help="3 à 5 photos")
 
+    photos = sub.add_parser("demo-photos", help="écrire les portraits de synthèse et les images de démonstration dans un dossier")
+    photos.add_argument("directory", type=Path)
+
     sub.add_parser("people", help="lister les personnes enrôlées")
     delete = sub.add_parser("delete-person", help="effacer une personne : gabarits, journal et graphe")
     delete.add_argument("person_id")
@@ -109,6 +112,22 @@ def _init(args) -> int:
     return 0
 
 
+def _demo_photos(directory: Path) -> int:
+    import cv2
+
+    from memento.demo import scenes
+
+    directory.mkdir(parents=True, exist_ok=True)
+    groups = {name: scenes.face_views(name, 4) for name in ("daughter", "son", "grandson", "neighbour", "aide", "stranger_1")}
+    groups |= {room: [scenes.room_image(room, seed=100 + i) for i in range(3)] for room in scenes.ROOMS}
+    groups |= {name: [scenes.object_image(name, seed=100 + i) for i in range(3)] for name in scenes.OBJECTS}
+    for name, images in groups.items():
+        for index, image in enumerate(images, start=1):
+            cv2.imwrite(str(directory / f"{name}_{index}.jpg"), image)
+    print(f"{sum(len(v) for v in groups.values())} images de synthèse dans {directory}")
+    return 0
+
+
 def _run(args) -> int:
     from memento.device import open_device
     from memento.runner import Runner
@@ -148,11 +167,14 @@ def _run(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    os.environ.setdefault("OPENCV_LOG_LEVEL", "ERROR")
     args = _parser().parse_args(argv)
     if args.command == "init":
         return _init(args)
     if args.command == "run":
         return _run(args)
+    if args.command == "demo-photos":
+        return _demo_photos(args.directory)
     memento = _open(args)
     try:
         if args.command == "enrol":

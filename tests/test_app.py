@@ -44,7 +44,7 @@ def test_replay_whispers_only_for_enrolled_people_and_answers_from_events(home) 
     assert memento.ask("Où sont mes clés ?", now=now).text == "Vos clés sont dans le salon."
     assert memento.ask("Qui ai-je vu hier ?", now=now).abstained
     assert memento.ask("Qui est-ce ?").text == "C'est Sylvie, ta fille."
-    assert all(event["kind"] != "unknown_seen" for event in memento.recognition_log())
+    assert all(event["kind"] != "unknown_person_seen" for event in memento.recognition_log())
     memento.close()
 
 

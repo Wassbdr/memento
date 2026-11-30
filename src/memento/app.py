@@ -239,6 +239,11 @@ class Memento:
         )
         return replace(self._snapshot, episodes=(*self._snapshot.episodes, *observed))
 
+    def sync_graph(self, engine) -> object:
+        """Write the personal graph and the observed events to Neo4j and ChromaDB through a `MemorySyncEngine`."""
+
+        return engine.sync_snapshot(self.memory())
+
     def ask(self, question: str, *, now: datetime | None = None) -> GroundedAnswer:
         """Answer from memory, or say that the information is not there."""
 
