@@ -61,7 +61,7 @@ def _machine() -> str:
 def _mos(clips_by_voice: dict[str, list[tuple[np.ndarray, int]]]) -> dict:
     import torch
 
-    predictor = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
+    predictor = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True, skip_validation=True)
     out = {}
     for voice_name, clips in clips_by_voice.items():
         scores = []

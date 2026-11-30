@@ -1,0 +1,37 @@
+{
+  "machine": "Intel(R) Xeon(R) Processor, 8 vCPU, no GPU",
+  "frames": 140,
+  "frame_size": [
+    640,
+    480
+  ],
+  "ms_per_frame": {
+    "median": 16.683,
+    "ci95": [
+      14.827,
+      20.015
+    ],
+    "p90": 59.026,
+    "n": 140
+  },
+  "faces_ms": {
+    "median": 13.321,
+    "ci95": [
+      12.396,
+      13.989
+    ],
+    "p90": 22.172,
+    "n": 140
+  },
+  "scene_ms_when_run": {
+    "median": 44.873,
+    "ci95": [
+      42.668,
+      48.615
+    ],
+    "p90": 53.024,
+    "n": 35
+  },
+  "scene_every_frames": 4,
+  "cpu_share_at_2_fps": 0.051
+}
