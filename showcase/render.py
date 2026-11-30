@@ -179,6 +179,15 @@ def poster(path: Path, run: dict) -> None:
     plt.close(fig)
 
 
+def _existing_role(path: Path) -> str:
+    """Keep the role already written in showcase.json across regenerations."""
+    try:
+        role = json.loads(path.read_text(encoding="utf-8")).get("role")
+    except (OSError, ValueError):
+        role = None
+    return role if role and role != "TODO" else "Sole developer."
+
+
 def write_showcase_json(path: Path, run: dict, persistence: dict | None) -> None:
     med = stage_medians(run)
     setup = f"3 questions on a fictitious patient (seed {run['seed']}), {run['hardware']}"
@@ -240,7 +249,7 @@ def write_showcase_json(path: Path, run: dict, persistence: dict | None) -> None
             "Demo data is a single fictitious patient; no clinical evaluation has been done.",
             "Live microphone mode and the React runtime are not exercised by the showcase run.",
         ],
-        "role": "TODO",
+        "role": _existing_role(path),
         "repo": "https://github.com/Wassbdr/memento",
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -78,6 +78,6 @@
     "Demo data is a single fictitious patient; no clinical evaluation has been done.",
     "Live microphone mode and the React runtime are not exercised by the showcase run."
   ],
-  "role": "TODO",
+  "role": "Sole developer.",
   "repo": "https://github.com/Wassbdr/memento"
 }
