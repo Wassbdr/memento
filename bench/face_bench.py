@@ -264,14 +264,14 @@ class InsightFacePipeline:
 PIPELINES = {p.name: p for p in (MementoPipeline, SFacePlainPipeline, FacenetPipeline, DlibPipeline, InsightFacePipeline)}
 
 
-def embed_command(pipeline_name: str, limit: int | None = None) -> None:
+def embed_command(pipeline_name: str, limit: int | None = None, conditions: tuple[str, ...] = CONDITIONS) -> None:
     import cv2
 
     protocol = build_protocol()
     names = all_images(protocol)[:limit]
     pipeline = PIPELINES[pipeline_name]()
     EMB_DIR.mkdir(parents=True, exist_ok=True)
-    for condition in CONDITIONS:
+    for condition in conditions:
         out = EMB_DIR / f"{pipeline_name}_{condition}.npz"
         if out.exists() and limit is None:
             continue
@@ -556,6 +556,7 @@ def main() -> None:
     embed = sub.add_parser("embed")
     embed.add_argument("--pipeline", choices=sorted(PIPELINES), required=True)
     embed.add_argument("--limit", type=int)
+    embed.add_argument("--conditions", nargs="*", choices=CONDITIONS, default=list(CONDITIONS))
     report = sub.add_parser("report")
     report.add_argument("--out", type=Path, default=Path("bench/results/face.json"))
     report.add_argument("--pipelines", nargs="*", default=list(PIPELINES))
@@ -563,7 +564,7 @@ def main() -> None:
     tune.add_argument("--out", type=Path, default=Path("bench/results/face_tuning.json"))
     args = parser.parse_args()
     if args.command == "embed":
-        embed_command(args.pipeline, args.limit)
+        embed_command(args.pipeline, args.limit, tuple(args.conditions))
     elif args.command == "report":
         report_command(args.out, args.pipelines)
     else:
