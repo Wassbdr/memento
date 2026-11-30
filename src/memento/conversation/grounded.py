@@ -40,6 +40,7 @@ _STOPWORDS = frozenset(
     appelle appelles nom prenom prénom faire fait fais vais va vient viens venu venue vu vue vus voir prend prends prendre
     passe mis mise deja d-habitude habitude quelle heure jour jours annee année piece pièce lieu personne
     hier avant-hier demain aujourd hui couleur endroit date adresse age quoi lequel laquelle
+    trouve trouvent
     dois-je ai-je suis-je vient-elle vient-il a-t-il a-t-elle""".split()
 )
 _OBSERVATION_VERBS = ("vu", "vue", "venu", "venue", "croise", "rencontre", "passe me voir", "rendu visite")

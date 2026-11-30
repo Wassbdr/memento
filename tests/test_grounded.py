@@ -95,6 +95,11 @@ def test_a_question_about_something_absent_from_memory_is_an_abstention() -> Non
     assert midday.abstained and midday.reason.endswith(":midi")
 
 
+def test_locative_verb_in_the_question_is_not_an_unknown_term() -> None:
+    result = _answerer("Vos clés sont dans la chambre.").answer("Où se trouvent mes clés ?", now=NOW)
+    assert not result.abstained and "chambre" in result.text
+
+
 def test_supported_answer_passes_and_invented_name_or_hour_is_blocked() -> None:
     calls: list = []
     direct = _answerer("ignored", calls).answer("Qui ai-je vu ce matin ?", now=NOW)
