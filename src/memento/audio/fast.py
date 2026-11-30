@@ -51,6 +51,10 @@ PIPER_VOICE_CONFIG = ModelFile(
     licence_url="https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD",
 )
 
+SHORT_WINDOW_MAX_SECONDS = 20.0
+SHORT_WINDOW_PADDING_SECONDS = 5.0
+SHORT_WINDOW_MIN_SCORE = -0.5  # mean token log-probability under which the 30 s window is used instead
+
 _SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
 
 
@@ -145,13 +149,54 @@ class FastTranscriber:
             model, device="cpu", compute_type="int8", cpu_threads=threads, download_root=str(model_dir() / "whisper")
         )
         self._language = language
+        self._tokenizer = None
+        self.last_score = 0.0
 
     def transcribe(self, samples: np.ndarray, sample_rate: int = 16_000) -> str:
         samples = _to_16k(samples, sample_rate)
+        if 0 < samples.size <= SHORT_WINDOW_MAX_SECONDS * 16_000:
+            text = self._transcribe_short(samples)
+            if self.last_score >= SHORT_WINDOW_MIN_SCORE:
+                return text
         segments, _ = self._model.transcribe(
             samples, language=self._language, beam_size=1, condition_on_previous_text=False, without_timestamps=True
         )
         return " ".join(segment.text.strip() for segment in segments).strip()
+
+    def _transcribe_short(self, samples: np.ndarray) -> str:
+        """Encode the utterance plus 5 s of silence instead of Whisper's fixed 30 s window.
+
+        The encoder cost is linear in the window. Without the 30 s padding the decoder sometimes repeats
+        the sentence instead of stopping, so the length is capped and a looped output is cut to one period.
+        """
+
+        if self._tokenizer is None:
+            from faster_whisper.tokenizer import Tokenizer
+
+            model = self._model
+            self._tokenizer = Tokenizer(
+                model.hf_tokenizer, model.model.is_multilingual, task="transcribe", language=self._language
+            )
+        tok = self._tokenizer
+        prompt = [tok.sot, tok.language, tok.transcribe, tok.no_timestamps]
+        padding = np.zeros(int((SHORT_WINDOW_PADDING_SECONDS + 1) * 16_000), np.float32)
+        frames = samples.size // 160 + int(SHORT_WINDOW_PADDING_SECONDS * 100)
+        features = self._model.feature_extractor(np.concatenate([samples, padding]))[:, :frames]
+        result = self._model.model.generate(
+            self._model.encode(features),
+            [prompt],
+            beam_size=1,
+            max_length=len(prompt) + int(8 * samples.size / 16_000) + 16,
+            suppress_blank=True,
+            return_scores=True,
+        )[0]
+        self.last_score = float(result.scores[0])
+        ids = list(result.sequences_ids[0])
+        for period in range(3, len(ids) - 2):
+            if all(ids[i] == ids[i % period] for i in range(period, len(ids))):
+                ids = ids[:period]
+                break
+        return tok.decode(ids).strip()
 
     def stream(self, chunks, sample_rate: int = 16_000, *, every_seconds: float = 1.0) -> Iterator[tuple[str, bool]]:
         """Yield `(text, final)`: a partial hypothesis every `every_seconds` of audio, then the final text."""

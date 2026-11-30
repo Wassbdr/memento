@@ -6,121 +6,121 @@
   "repeats": 3,
   "end_of_speech_silence_seconds": 0.45,
   "stt_seconds": {
-    "median": 1.959,
+    "median": 0.478,
     "ci95": [
-      1.734,
-      2.124
+      0.438,
+      0.51
     ],
-    "p90": 2.686,
+    "p90": 0.703,
     "n": 36
   },
   "answer_seconds": {
-    "median": 1.027,
+    "median": 1.615,
     "ci95": [
-      0.701,
-      1.433
+      1.287,
+      2.005
     ],
-    "p90": 2.498,
+    "p90": 3.26,
     "n": 36
   },
   "voices": {
     "kokoro": {
       "tts_first_sentence_seconds": {
-        "median": 0.701,
+        "median": 0.784,
         "ci95": [
-          0.603,
-          0.944
+          0.727,
+          0.991
         ],
-        "p90": 1.567,
+        "p90": 1.538,
         "n": 36
       },
       "first_audio_seconds": {
-        "median": 3.845,
+        "median": 2.867,
         "ci95": [
-          3.471,
-          4.511
+          2.584,
+          3.519
         ],
-        "p90": 5.661,
+        "p90": 5.287,
         "n": 36
       },
       "round_trip_seconds": {
-        "median": 3.845,
+        "median": 2.867,
         "ci95": [
-          3.471,
-          4.511
+          2.584,
+          3.519
         ],
-        "p90": 5.661,
+        "p90": 5.287,
         "n": 36
       },
-      "real_time_factor": 0.37
+      "real_time_factor": 0.4
     },
     "piper": {
       "tts_first_sentence_seconds": {
-        "median": 0.118,
+        "median": 0.14,
         "ci95": [
-          0.105,
-          0.138
+          0.119,
+          0.164
         ],
-        "p90": 0.227,
+        "p90": 0.251,
         "n": 36
       },
       "first_audio_seconds": {
-        "median": 3.261,
+        "median": 2.319,
         "ci95": [
-          2.961,
-          3.745
+          2.046,
+          2.829
         ],
-        "p90": 4.661,
+        "p90": 3.934,
         "n": 36
       },
       "round_trip_seconds": {
-        "median": 3.261,
+        "median": 2.319,
         "ci95": [
-          2.961,
-          3.745
+          2.046,
+          2.829
         ],
-        "p90": 4.661,
+        "p90": 3.934,
         "n": 36
       },
-      "real_time_factor": 0.057
+      "real_time_factor": 0.062
     }
   },
   "streaming_stt": [
     {
       "question": "Qui vient déjeuner dimanche ?",
       "partials": [
-        "qui vient déjeuner dix..."
+        "Qui vient déjeuner 10..."
       ],
       "final": "Qui vient déjeuner dimanche?",
-      "decode_seconds_total": 3.485,
+      "decode_seconds_total": 2.661,
       "audio_seconds": 1.63
     },
     {
       "question": "Comment s'appelle mon petit-fils ?",
       "partials": [
-        "Comment s'appelle mon petit..."
+        "Comment s'appelle mon putain ?"
       ],
-      "final": "Comment s'appelle mon petit fils ?",
-      "decode_seconds_total": 3.786,
-      "audio_seconds": 1.63
+      "final": "Comment s'appelle mon petit-fils ?",
+      "decode_seconds_total": 0.969,
+      "audio_seconds": 1.72
     },
     {
       "question": "Qu'est-ce qu'on a fait pour mon anniversaire ?",
       "partials": [
-        "Qu'est-ce qu'on a fait pour moi ?"
+        "Qu'est-ce qu'on a fait pour mon âme"
       ],
       "final": "Qu'est-ce qu'on a fait pour mon anniversaire ?",
-      "decode_seconds_total": 4.83,
-      "audio_seconds": 1.92
+      "decode_seconds_total": 0.929,
+      "audio_seconds": 1.9
     },
     {
       "question": "Qui ai-je vu ce matin ?",
       "partials": [
-        "Qui est-je lui ce matin ?"
+        "Qui est-je vis ce matin ?"
       ],
-      "final": "Qui est-je lui ce matin ?",
-      "decode_seconds_total": 3.554,
-      "audio_seconds": 1.31
+      "final": "Qui est-je vu ce matin ?",
+      "decode_seconds_total": 0.802,
+      "audio_seconds": 1.3
     }
   ],
   "rows": [
@@ -130,97 +130,97 @@
       "answer": "Sylvie vient déjeuner dimanche.",
       "abstained": false,
       "question_seconds": 1.625,
-      "stt": 1.674,
-      "answer_stage": 2.668
+      "stt": 0.482,
+      "answer_stage": 1.42
     },
     {
       "question": "Comment s'appelle mon petit-fils ?",
-      "heard": "Comment s'appelle mon petit fils ?",
-      "answer": "Votre petit fils s'appelle Philippe Garnier.",
+      "heard": "Comment s'appelle mon petit-fils ?",
+      "answer": "Hugo Garnier.",
       "abstained": false,
-      "question_seconds": 1.625,
-      "stt": 1.63,
-      "answer_stage": 0.633
+      "question_seconds": 1.718,
+      "stt": 0.506,
+      "answer_stage": 1.6
     },
     {
       "question": "Qu'est-ce qu'on a fait pour mon anniversaire ?",
       "heard": "Qu'est-ce qu'on a fait pour mon anniversaire ?",
       "answer": "On a fêté les quatre-vingts ans de Paulette à La Guinguette du Lac, avec des amis et famille.",
       "abstained": false,
-      "question_seconds": 1.916,
-      "stt": 2.737,
-      "answer_stage": 8.266
+      "question_seconds": 1.904,
+      "stt": 0.433,
+      "answer_stage": 2.94
     },
     {
       "question": "Qui ai-je vu ce matin ?",
-      "heard": "Qui est-je, lui, ce matin ?",
-      "answer": "Je ne sais pas, je n'ai pas cette information en mémoire.",
-      "abstained": true,
-      "question_seconds": 1.312,
-      "stt": 2.581,
-      "answer_stage": 4.233
+      "heard": "Qui est-je vu ce matin ?",
+      "answer": "Ce matin, vous avez vu Hugo Garnier, votre petit-fils et Sylvie Garnier, votre fille.",
+      "abstained": false,
+      "question_seconds": 1.3,
+      "stt": 0.493,
+      "answer_stage": 0.0
     },
     {
       "question": "Où sont mes clés ?",
-      "heard": "Où sont mes clés?",
+      "heard": "où sont mes clés ?",
       "answer": "Vos clés sont dans le salon.",
       "abstained": false,
       "question_seconds": 1.091,
-      "stt": 2.16,
-      "answer_stage": 1.048
+      "stt": 0.409,
+      "answer_stage": 1.871
     },
     {
       "question": "Où est mon pilulier ?",
       "heard": "Où est mon pilulier ?",
       "answer": "Votre pilulier bleu se trouve dans la cuisine.",
       "abstained": false,
-      "question_seconds": 1.277,
-      "stt": 1.954,
-      "answer_stage": 1.728
+      "question_seconds": 1.3,
+      "stt": 0.447,
+      "answer_stage": 2.324
     },
     {
       "question": "Qui est ma voisine ?",
       "heard": "Qui est ma voisine ?",
       "answer": "Monique Perrin.",
       "abstained": false,
-      "question_seconds": 1.173,
-      "stt": 2.279,
-      "answer_stage": 0.885
+      "question_seconds": 1.184,
+      "stt": 0.311,
+      "answer_stage": 0.829
     },
     {
       "question": "Où est-ce que j'habite ?",
-      "heard": "Où est-ce que j'habite ?",
+      "heard": "Où est-ce que j'habite?",
       "answer": "Je habite rue des Tilleuls, à Saint-Aubin-les-Prés.",
       "abstained": false,
-      "question_seconds": 1.358,
-      "stt": 2.091,
-      "answer_stage": 1.814
+      "question_seconds": 1.312,
+      "stt": 0.32,
+      "answer_stage": 2.428
     },
     {
       "question": "Qui est mon aide à domicile ?",
       "heard": "Qui est mon aide à domicile ?",
       "answer": "Fatou Diallo est votre aide à domicile.",
       "abstained": false,
-      "question_seconds": 1.509,
-      "stt": 2.058,
-      "answer_stage": 1.018
+      "question_seconds": 1.567,
+      "stt": 0.474,
+      "answer_stage": 1.073
     },
     {
       "question": "Où est mon parapluie ?",
       "heard": "Où est mon parapluie ?",
       "answer": "Je ne sais pas, je n'ai pas cette information en mémoire.",
       "abstained": true,
-      "question_seconds": 1.219,
-      "stt": 1.543,
+      "question_seconds": 1.254,
+      "stt": 0.582,
       "answer_stage": 0.0
     },
     {
       "question": "Qui ai-je vu hier soir ?",
-      "heard": "Qui est jevis hier soir ?",
+      "heard": "Qui est-je vu hier soir ?",
       "answer": "Je ne sais pas, je n'ai pas cette information en mémoire.",
       "abstained": true,
-      "question_seconds": 1.382,
-      "stt": 1.659,
+      "question_seconds": 1.405,
+      "stt": 2.488,
       "answer_stage": 0.0
     },
     {
@@ -228,12 +228,29 @@
       "heard": "Comment s'appelle ma fille ?",
       "answer": "Sylvie Garnier.",
       "abstained": false,
-      "question_seconds": 1.428,
-      "stt": 2.097,
-      "answer_stage": 1.036
+      "question_seconds": 1.451,
+      "stt": 0.633,
+      "answer_stage": 2.52
     }
   ],
   "utmos22_strong": {
-    "error": "'Authorization'"
+    "kokoro": {
+      "median": 3.496,
+      "ci95": [
+        3.398,
+        3.644
+      ],
+      "p90": 3.817,
+      "n": 12
+    },
+    "piper": {
+      "median": 3.678,
+      "ci95": [
+        3.357,
+        3.849
+      ],
+      "p90": 3.922,
+      "n": 12
+    }
   }
 }
