@@ -33,8 +33,12 @@ bridge = [
 ]
 voice-fast = [
     "faster-whisper>=1.1",
+    "kokoro-onnx>=0.4",
     "onnxruntime>=1.20",
 ]
+
+[project.scripts]
+memento = "memento.cli:main"
 
 [dependency-groups]
 dev = [
