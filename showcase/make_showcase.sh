@@ -20,7 +20,7 @@ for tool in uv ffmpeg; do
   command -v "$tool" >/dev/null || { echo "missing required tool: $tool" >&2; exit 1; }
 done
 
-uv sync --extra dev --extra vision --extra bridge --extra voice-fast
+uv sync --extra vision --extra bridge --extra voice-fast
 curl -fsS http://localhost:11434/api/pull -d "{\"name\": \"$LLM\"}" >/dev/null
 
 if [[ "${BENCH:-0}" == "1" ]]; then
