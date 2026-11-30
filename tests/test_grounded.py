@@ -6,6 +6,7 @@ from datetime import datetime, timedelta
 
 from memento.conversation.grounded import (
     ABSTENTION_TEXT,
+    RETRACTION_TEXT,
     GroundedAnswerer,
     constraint_words,
     content_terms,
@@ -124,3 +125,54 @@ def test_helpers() -> None:
     assert content_terms("À quelle heure passe-t-il à 7 heures tous les jours ?") == ["7h", "tous"]
     assert unsupported_tokens("Elle vient à 9 heures avec Claire.", "Claire vient à 9h.") == set()
     assert unsupported_tokens("Elle vient avec Nadine.", "Claire vient à 9h.") == {"Nadine"}
+
+
+def _stream(text: str, heard: list[str]):
+    """Token stream that records, before each new token, what has already been spoken."""
+
+    progress: list[tuple[str, int]] = []
+
+    def generate(messages):
+        for token in text.split(" "):
+            progress.append((token, len(heard)))
+            yield token + " "
+
+    return generate, progress
+
+
+def test_first_clause_is_spoken_before_the_model_finishes() -> None:
+    heard: list[str] = []
+    text = "Vos clés sont dans la chambre, dans la chambre. Vos clés sont dans la chambre."
+    generate, progress = _stream(text, heard)
+    result = _answerer().answer_stream("Où sont mes clés ?", generate, heard.append, now=NOW)
+    assert not result.abstained and " ".join(heard) == result.text
+    assert heard[0] == "Vos clés sont dans la chambre,"
+    assert progress[-1][1] == 1  # one clause was already out while the model was still writing
+
+
+def test_streamed_answer_equals_the_blocking_answer() -> None:
+    for reply in ("Mes clés sont dans la chambre.", "Vos clés sont chez Bernard.", "Je ne sais pas."):
+        heard: list[str] = []
+        generate, _ = _stream(reply, heard)
+        streamed = _answerer(reply).answer_stream("Où sont mes clés ?", generate, heard.append, now=NOW)
+        blocking = _answerer(reply).answer("Où sont mes clés ?", now=NOW)
+        assert (streamed.text, streamed.abstained) == (blocking.text, blocking.abstained)
+        assert " ".join(heard) == streamed.text
+
+
+def test_an_unsupported_first_clause_is_never_spoken_and_a_late_one_is_retracted() -> None:
+    heard: list[str] = []
+    generate, _ = _stream("Vos clés sont chez Bernard, dans son salon. Il les garde.", heard)
+    early = _answerer().answer_stream("Où sont mes clés ?", generate, heard.append, now=NOW)
+    assert early.abstained and heard == [ABSTENTION_TEXT]
+    heard = []
+    generate, _ = _stream("Vos clés sont dans la chambre, chez Bernard depuis hier.", heard)
+    late = _answerer().answer_stream("Où sont mes clés ?", generate, heard.append, now=NOW)
+    assert late.abstained and late.reason.startswith("retracted:")
+    assert heard == ["Vos clés sont dans la chambre,", RETRACTION_TEXT]
+
+
+def test_decisions_taken_without_the_model_are_streamed_too() -> None:
+    heard: list[str] = []
+    result = _answerer().answer_stream("Qui ai-je vu ce matin ?", lambda messages: iter(()), heard.append, now=NOW)
+    assert heard == [result.text] == ["Ce matin, vous avez vu Romain Fabre, votre infirmier."]

@@ -50,26 +50,88 @@ _ABSTAIN_MARKERS = (
 )
 
 
+_FRENCH_SUFFIXES = ("ez", "es", "s", "x", "e")
+
+
+@dataclass(frozen=True)
+class Language:
+    """Wording and function words of one language. The gates and guards are the same for every language."""
+
+    code: str
+    stopwords: frozenset[str]
+    abstention_text: str
+    abstain_markers: tuple[str, ...]
+    system: str  # `{name}` is the person the assistant talks to
+    abstain_clause: str
+    facts_label: str
+    question_label: str  # `{name}`
+    today_label: str = ""  # `{date}`; empty to leave the date out of the prompt
+    suffixes: tuple[str, ...] = _FRENCH_SUFFIXES  # stripped from words longer than four letters
+
+
+FRENCH = Language(
+    code="fr",
+    stopwords=_STOPWORDS,
+    abstention_text=ABSTENTION_TEXT,
+    abstain_markers=_ABSTAIN_MARKERS,
+    system=(
+        "Tu es Memento, l'assistant de mémoire de {name}. Réponds à sa question en une seule phrase courte, en le vouvoyant, "
+        "en reprenant uniquement les faits ci-dessous. N'ajoute rien."
+    ),
+    abstain_clause=" Si la réponse n'est pas dans les faits, dis : Je ne sais pas.",
+    facts_label="Faits :",
+    question_label="Question de {name} :",
+)
+ENGLISH = Language(
+    code="en",
+    stopwords=frozenset(
+        """a about after again all also am an and any are as at be because been before being both but by can could did do does
+        doing done during each ever for from get got had has have having he her here him his how i if in into is it its just
+        last like made make many may me might more most much my new no not now of off on one only or other our out over own
+        previous previously recently said same she should so some still such than that the their them then there these they
+        this those through to too under until up us very was we were what when where which while who whom whose why will
+        with would you your yours myself yourself himself herself itself themselves hadn hasn haven didn doesn don isn wasn weren won wouldn couldn shouldn ll ve re
+        tell told ask asked mention mentioned remember remind recall talked discussed conversation chat said say
+        name called kind type time times day days ago long many much often number total did go went""".split()
+    ),
+    abstention_text="I don't know, I do not have this information in memory.",
+    abstain_markers=(
+        "i don't know", "i do not know", "i do not have", "i don't have", "no information", "not mentioned", "not specified",
+        "not provided", "cannot answer", "can't answer", "unable to", "not enough information", "does not mention", "do not mention",
+    ),
+    system=(
+        "You are Memento, the memory assistant of {name}. Answer the question in one short sentence, "
+        "using only the facts below. Add nothing."
+    ),
+    abstain_clause=" If the answer is not in the facts, say: I don't know.",
+    facts_label="Facts:",
+    question_label="Question from {name}:",
+    today_label="Today is {date}.",
+    suffixes=("ing", "ed", "es", "s", "ly", "e"),
+)
+
+
 def fold(text: str) -> str:
     text = unicodedata.normalize("NFKD", text.lower().replace("’", "'"))
     return "".join(c for c in text if not unicodedata.combining(c))
 
 
-def stem(token: str) -> str:
-    for suffix in ("ez", "es", "s", "x", "e"):
+def stem(token: str, suffixes: tuple[str, ...] = _FRENCH_SUFFIXES) -> str:
+    for suffix in suffixes:
         if len(token) > 4 and token.endswith(suffix) and not token[0].isdigit():
             return token[: -len(suffix)]
     return token
 
 
-def content_terms(text: str) -> list[str]:
+def content_terms(text: str, stopwords: frozenset[str] | None = None, suffixes: tuple[str, ...] = _FRENCH_SUFFIXES) -> list[str]:
     """Accent-folded content stems; hyphenated words stay whole (`petit-fils`)."""
 
     folded = fold(text)
     folded = re.sub(r"\b(\d{1,2})\s*(?:h|heures?)(?:\s*(\d{2}))?\b", lambda m: f"{int(m.group(1))}h{m.group(2) or ''}", folded)
     folded = re.sub(r"-(?:t-)?(?:je|tu|il|elle|on|nous|vous|ils|elles|ce)\b", " ", folded)
     tokens = re.findall(r"[a-z0-9]+(?:-[a-z0-9]+)*", folded)
-    return [stem(t) for t in tokens if t not in _STOPWORDS and len(t) > 1]
+    stopwords = _STOPWORDS if stopwords is None else stopwords
+    return [stem(t, suffixes) for t in tokens if t not in stopwords and len(t) > 1]
 
 
 def bare(relationship: str) -> str:
@@ -303,12 +365,21 @@ class GroundedAnswerer:
         generate: Callable[[list[dict]], str],
         embed_model: object | None = None,
         config: GroundedConfig | None = None,
+        language: Language = FRENCH,
+        facts: Sequence[Fact] | None = None,
     ) -> None:
+        """`facts` replaces the projection of the snapshot, for a memory that is not a patient graph."""
+
         self._config = config or GroundedConfig()
+        self._language = language
+        self._given_facts = list(facts) if facts is not None else None
         self._generate = generate
         self._embed_model = embed_model
         self._snapshot = snapshot
         self._index = self._build_index(snapshot)
+
+    def _terms(self, text: str) -> list[str]:
+        return content_terms(text, self._language.stopwords, self._language.suffixes)
 
     @property
     def facts(self) -> Sequence[Fact]:
@@ -321,9 +392,11 @@ class GroundedAnswerer:
         self._index = self._build_index(snapshot)
 
     def _build_index(self, snapshot: PatientMemorySnapshot) -> _Index:
-        facts = facts_from_snapshot(snapshot, keep_latest_object_sighting=self._config.keep_latest_object_sighting)
+        facts = self._given_facts
+        if facts is None:
+            facts = facts_from_snapshot(snapshot, keep_latest_object_sighting=self._config.keep_latest_object_sighting)
         index = _Index(facts)
-        index.terms = [set(content_terms(f.text + " " + " ".join(f.aliases))) for f in facts]
+        index.terms = [set(self._terms(f.text + " " + " ".join(f.aliases))) for f in facts]
         counts: dict[str, int] = {}
         for terms in index.terms:
             for term in terms:
@@ -357,7 +430,7 @@ class GroundedAnswerer:
 
     def retrieve(self, question: str, now: datetime) -> tuple[list[tuple[float, Fact]], Period | None, set[str]]:
         index, config = self._index, self._config
-        question_terms = set(content_terms(question))
+        question_terms = set(self._terms(question))
         period = parse_period(question, now)
         linked = self.linked_entities(question)
         folded = fold(question)
@@ -395,7 +468,7 @@ class GroundedAnswerer:
         vocabulary = self._index.idf
         prefix = self._config.known_prefix
         unknown = []
-        for term in content_terms(question):
+        for term in self._terms(question):
             if term in vocabulary:
                 continue
             if len(term) >= prefix and any(
@@ -420,77 +493,142 @@ class GroundedAnswerer:
                 if marker:
                     text = f"({marker}) {text}"
             lines.append(f"{number}. {text}")
-        system = (
-            f"Tu es Memento, l'assistant de mémoire de {name}. Réponds à sa question en une seule phrase courte, en le vouvoyant, "
-            "en reprenant uniquement les faits ci-dessous. N'ajoute rien."
-        )
+        language = self._language
+        system = language.system.format(name=name)
         if may_abstain:
-            system += " Si la réponse n'est pas dans les faits, dis : Je ne sais pas."
-        user = "Faits :\n" + "\n".join(lines) + f"\n\nQuestion de {name} : {question}"
+            system += language.abstain_clause
+        today = language.today_label.format(date=now.strftime("%A %d %B %Y")) + "\n\n" if language.today_label else ""
+        user = f"{today}{language.facts_label}\n" + "\n".join(lines) + f"\n\n{language.question_label.format(name=name)} {question}"
         return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
-    def answer(self, question: str, *, now: datetime | None = None) -> GroundedAnswer:
-        now = now or datetime.now()
+    def _gate(self, question: str, now: datetime) -> tuple[GroundedAnswer | None, tuple[Fact, ...]]:
+        """Everything decided before the model is called: an answer or an abstention, or the facts to generate from."""
+
         config = self._config
+        abstention = self._language.abstention_text
         scored, period, _linked = self.retrieve(question, now)
         facts = tuple(fact for score, fact in scored if score >= config.min_score)
         if config.period_gate and period is not None and not any(f.when is not None and period.contains(f.when) for f in facts):
-            return GroundedAnswer(ABSTENTION_TEXT, True, f"no_fact_in_period:{period.label}", facts)
+            return GroundedAnswer(abstention, True, f"no_fact_in_period:{period.label}", facts), facts
         if config.direct_sightings and period is not None and _WHO_SEEN.search(fold(question)):
             seen = sorted((f for f in self._index.facts if f.kind == "person_seen" and period.contains(f.when)), key=lambda f: f.when)
             people = list(dict.fromkeys(m.group(1) for f in seen if (m := _SEEN_WHO.search(f.text))))
             if people:
                 listed = people[0] if len(people) == 1 else ", ".join(people[:-1]) + " et " + people[-1]
                 label = period.label.replace("apres-midi", "après-midi")
-                return GroundedAnswer(f"{label[0].upper()}{label[1:]}, vous avez vu {listed}.", False, "direct_sightings", tuple(seen))
+                return GroundedAnswer(f"{label[0].upper()}{label[1:]}, vous avez vu {listed}.", False, "direct_sightings", tuple(seen)), facts
         if config.direct_identity and (asked := _WHO_IS.match(fold(question))):
             named = [
                 f for f in self._index.facts
                 if f.kind == "person" and asked.group(1) in {fold(name) for name in (f.text.split(" est votre ")[0], *f.aliases[1:])}
             ]
             if len(named) == 1:
-                return GroundedAnswer(named[0].text, False, "direct_identity", (named[0],))
+                return GroundedAnswer(named[0].text, False, "direct_identity", (named[0],)), facts
         if config.unknown_term_gate:
             unknown = self.unknown_terms(question)
             if unknown:
-                return GroundedAnswer(ABSTENTION_TEXT, True, f"unknown_terms:{','.join(unknown)}", facts)
+                return GroundedAnswer(abstention, True, f"unknown_terms:{','.join(unknown)}", facts), facts
         if not facts:
-            return GroundedAnswer(ABSTENTION_TEXT, True, "no_fact", facts)
+            return GroundedAnswer(abstention, True, "no_fact", facts), facts
         if config.constraint_guard and period is None:
             wanted = constraint_words(question)
             if wanted:
                 kept = tuple(f for f in facts if all(_has_phrase(fold(f.text), word) for word in wanted))
                 if not kept:
-                    return GroundedAnswer(ABSTENTION_TEXT, True, f"no_fact_for:{','.join(wanted)}", facts)
+                    return GroundedAnswer(abstention, True, f"no_fact_for:{','.join(wanted)}", facts), facts
                 facts = kept
-        raw = self._generate(self.build_messages(question, facts, now, may_abstain=config.abstain_instruction)).strip()
-        if _model_abstains(raw) and config.retry_on_model_abstention:
-            # The deterministic gates found matching facts: ask again without the way out.
-            raw = self._generate(self.build_messages(question, facts, now, may_abstain=False)).strip()
-        if _model_abstains(raw):
-            return GroundedAnswer(ABSTENTION_TEXT, True, "model_abstained", facts, raw)
+        return None, facts
+
+    def _rejection(self, raw: str, question: str, facts: Sequence[Fact], now: datetime, *, partial: bool = False) -> str:
+        """Why the guards refuse this model output, or an empty string. `partial` checks a first clause."""
+
+        config = self._config
+        if _model_abstains(raw, self._language.abstain_markers):
+            return "model_abstained"
         if config.support_guard:
             unsupported = unsupported_tokens(raw, " ".join(f.text for f in facts) + " " + question + " " + _date_text(now))
             if unsupported:
-                return GroundedAnswer(ABSTENTION_TEXT, True, f"unsupported_tokens:{','.join(sorted(unsupported))}", facts, raw)
+                return f"unsupported_tokens:{','.join(sorted(unsupported))}"
         if config.novelty_guard:
             novel, grounded = self._novelty(raw, question, facts)
-            if grounded == 0 or len(novel) > max(1, config.novelty_ratio * (len(novel) + grounded)):
-                return GroundedAnswer(ABSTENTION_TEXT, True, f"novel_terms:{','.join(novel)}", facts, raw)
+            if (grounded == 0 and not partial) or len(novel) > max(1, config.novelty_ratio * (len(novel) + grounded)):
+                return f"novel_terms:{','.join(novel)}"
+        return ""
+
+    def answer(self, question: str, *, now: datetime | None = None) -> GroundedAnswer:
+        now = now or datetime.now()
+        config = self._config
+        abstention = self._language.abstention_text
+        decided, facts = self._gate(question, now)
+        if decided is not None:
+            return decided
+        raw = self._generate(self.build_messages(question, facts, now, may_abstain=config.abstain_instruction)).strip()
+        if _model_abstains(raw, self._language.abstain_markers) and config.retry_on_model_abstention:
+            # The deterministic gates found matching facts: ask again without the way out.
+            raw = self._generate(self.build_messages(question, facts, now, may_abstain=False)).strip()
+        reason = self._rejection(raw, question, facts, now)
+        if reason:
+            return GroundedAnswer(abstention, True, reason, facts, raw)
         return GroundedAnswer(second_person(raw) if config.second_person else raw, False, "", facts, raw)
+
+    def answer_stream(
+        self,
+        question: str,
+        generate_stream: Callable[[list[dict]], Iterable[str]],
+        on_clause: Callable[[str], None],
+        *,
+        now: datetime | None = None,
+    ) -> GroundedAnswer:
+        """Same decision as `answer`, but the first clause is handed to `on_clause` while the model still writes.
+
+        A clause leaves early only once the guards accept it on its own. If the guards then refuse the complete
+        answer, the listener hears `RETRACTION_TEXT` and the answer counts as an abstention (`reason` starts with
+        `retracted:`). Everything else reaches `on_clause` after the full checks, sentence by sentence.
+        """
+
+        now = now or datetime.now()
+        config = self._config
+        polish = second_person if config.second_person else (lambda text: text)
+        decided, facts = self._gate(question, now)
+        if decided is not None:
+            for piece in split_clauses(decided.text):
+                on_clause(piece)
+            return decided
+        raw, spoken = "", ""
+        for piece in generate_stream(self.build_messages(question, facts, now, may_abstain=config.abstain_instruction)):
+            raw += piece
+            if spoken:
+                continue
+            cut = first_clause_end(raw)
+            if cut and not self._rejection(raw[:cut], question, facts, now, partial=True):
+                spoken = raw[:cut]
+                on_clause(polish(spoken.strip()))
+        raw = raw.strip()
+        if not spoken and _model_abstains(raw, self._language.abstain_markers) and config.retry_on_model_abstention:
+            raw = self._generate(self.build_messages(question, facts, now, may_abstain=False)).strip()
+        reason = self._rejection(raw, question, facts, now)
+        if reason:
+            if not spoken:
+                on_clause(self._language.abstention_text)
+                return GroundedAnswer(self._language.abstention_text, True, reason, facts, raw)
+            on_clause(RETRACTION_TEXT)
+            return GroundedAnswer(f"{polish(spoken.strip())} {RETRACTION_TEXT}", True, f"retracted:{reason}", facts, raw)
+        for piece in split_clauses(raw[len(spoken):]):
+            on_clause(polish(piece))
+        return GroundedAnswer(polish(raw), False, "", facts, raw)
 
     def _novelty(self, answer: str, question: str, facts: Sequence[Fact]) -> tuple[list[str], int]:
         """Content words of the answer absent from the facts and the question, and how many come from the facts."""
 
         prefix = self._config.known_prefix
-        fact_terms = set(content_terms(" ".join(f.text for f in facts)))
-        question_terms = set(content_terms(question))
+        fact_terms = set(self._terms(" ".join(f.text for f in facts)))
+        question_terms = set(self._terms(question))
 
         def within(term: str, pool: set[str]) -> bool:
             return term in pool or any(len(term) >= prefix and _common_prefix(term, known) >= max(prefix, min(len(term), len(known)) - 2) for known in pool)
 
         novel, grounded = [], 0
-        for term in dict.fromkeys(content_terms(answer)):
+        for term in dict.fromkeys(self._terms(answer)):
             if within(term, fact_terms):
                 grounded += 1
             elif not within(term, question_terms):
@@ -509,6 +647,27 @@ _SECOND_PERSON = (
 )
 
 
+RETRACTION_TEXT = "Je ne suis pas sûr de la suite."
+FIRST_CLAUSE_MIN_WORDS = 4
+_CLAUSE_END = re.compile(r"[,;:.!?…]\s+")
+_SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
+
+
+def first_clause_end(text: str) -> int:
+    """Index after the first clause of a partial answer once it holds enough words to be spoken, else 0."""
+
+    for match in _CLAUSE_END.finditer(text):
+        if len(text[: match.start()].split()) >= FIRST_CLAUSE_MIN_WORDS:
+            return match.end()
+    return 0
+
+
+def split_clauses(text: str) -> list[str]:
+    """Sentences of a finished answer, in order."""
+
+    return [part.strip() for part in _SENTENCE_END.split(text.strip()) if part.strip()]
+
+
 def second_person(text: str) -> str:
     """A small model often echoes the first person of the question; the patient is addressed as `vous`."""
 
@@ -517,9 +676,9 @@ def second_person(text: str) -> str:
     return text
 
 
-def _model_abstains(text: str) -> bool:
+def _model_abstains(text: str, markers: tuple[str, ...] = _ABSTAIN_MARKERS) -> bool:
     folded = fold(text)
-    return any(marker in folded for marker in _ABSTAIN_MARKERS)
+    return any(marker in folded for marker in markers)
 
 
 def _normalise_hours(text: str) -> str:

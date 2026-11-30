@@ -4,7 +4,8 @@
     python bench/latency.py face  --out bench/results/latency_face.json
 
 Voice: each question is first rendered to a WAV with a synthetic voice (not timed), then timed through
-speech to text (faster-whisper), grounded answer (Ollama) and speech, sentence by sentence.
+speech to text (faster-whisper), grounded answer (Ollama) and speech. The streamed path (default) hands the first clause to the
+voice while the model writes the rest; the blocking path waits for the checked answer. Both are timed.
 `first_audio` runs from the end of the question to the first playable samples; `round_trip` ends when the
 last sentence is synthesized. End-of-speech detection waits 0.45 s of silence before this clock starts;
 that constant is reported separately. MOS proxy: UTMOS22 strong (SpeechMOS, MIT).
@@ -90,10 +91,10 @@ def _demo_home() -> str:
 
 
 def voice(out: Path, *, stt_model: str, repeats: int, voices: list[str], llm: str) -> None:
-    from memento.app import Memento, ollama_generate
+    from memento.app import Memento, ollama_generate, ollama_generate_stream
     from memento.audio.fast import FastTranscriber, open_speech, split_sentences
 
-    memento = Memento.open(_demo_home(), generate=ollama_generate(llm))
+    memento = Memento.open(_demo_home(), generate=ollama_generate(llm), generate_stream=ollama_generate_stream(llm))
     transcriber = FastTranscriber(stt_model)
     speeches = {name: open_speech(name) for name in voices}
     question_voice = speeches.get("piper") or next(iter(speeches.values()))
@@ -122,16 +123,39 @@ def voice(out: Path, *, stt_model: str, repeats: int, voices: list[str], llm: st
                 "answer_stage": answer_stage,
             }
             for name, speech in speeches.items():
-                first, total, audio = None, 0.0, 0.0
+                # Blocking path: the whole answer is checked, then spoken sentence by sentence.
+                first, total = None, 0.0
                 for sentence in split_sentences(answer.text):
                     tick = perf_counter()
-                    pcm, pcm_rate = speech.synthesize(sentence)
+                    speech.synthesize(sentence)
                     total += perf_counter() - tick
-                    audio += len(pcm) / pcm_rate
                     first = first if first is not None else total
+                row[name] = {"blocking_first_audio": stt + answer_stage + first, "blocking_round_trip": stt + answer_stage + total}
+                # Streamed path (the default): the first clause is synthesized while the model writes the rest.
+                marks, spent, audio = [], 0.0, 0.0
+                begin = [0.0]
+
+                def speak(clause, speech=speech, name=name, marks=marks, repeat=repeat, begin=begin):
+                    nonlocal spent, audio
+                    tick = perf_counter()
+                    pcm, pcm_rate = speech.synthesize(clause)
+                    spent += perf_counter() - tick
+                    audio += len(pcm) / pcm_rate
+                    marks.append(perf_counter() - begin[0])
                     if repeat == 0:
                         clips[name].append((pcm, pcm_rate))
-                row[name] = {"tts_first": first, "tts_total": total, "audio_seconds": audio, "first_audio": stt + answer_stage + first, "round_trip": stt + answer_stage + total}
+
+                begin[0] = perf_counter()
+                streamed = memento.ask_stream(heard, speak, now=now)
+                row[name].update({
+                    "tts_total": spent,
+                    "audio_seconds": audio,
+                    "clauses": len(marks),
+                    "retracted": streamed.reason.startswith("retracted:"),
+                    "same_answer": streamed.text == answer.text,
+                    "first_audio": stt + marks[0],
+                    "round_trip": stt + marks[-1],
+                })
             rows.append(row)
             print(f"{stt:.2f} {answer_stage:.2f} " + " ".join(f"{n}={row[n]['round_trip']:.2f}" for n in voices) + f" | {heard} -> {answer.text}", flush=True)
 
@@ -153,7 +177,11 @@ def voice(out: Path, *, stt_model: str, repeats: int, voices: list[str], llm: st
         "answer_seconds": _stats([r["answer_stage"] for r in rows]),
         "voices": {
             name: {
-                "tts_first_sentence_seconds": _stats([r[name]["tts_first"] for r in rows]),
+                "blocking_first_audio_seconds": _stats([r[name]["blocking_first_audio"] for r in rows]),
+                "blocking_round_trip_seconds": _stats([r[name]["blocking_round_trip"] for r in rows]),
+                "first_audio_under_1_5_s": round(sum(r[name]["first_audio"] < 1.5 for r in rows) / len(rows), 3),
+                "retracted": sum(r[name]["retracted"] for r in rows),
+                "same_answer_as_blocking": sum(r[name]["same_answer"] for r in rows),
                 "first_audio_seconds": _stats([r[name]["first_audio"] for r in rows]),
                 "round_trip_seconds": _stats([r[name]["round_trip"] for r in rows]),
                 "real_time_factor": round(sum(r[name]["tts_total"] for r in rows) / sum(r[name]["audio_seconds"] for r in rows), 3),
