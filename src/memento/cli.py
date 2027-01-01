@@ -167,6 +167,15 @@ def _run(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    from memento.app import OllamaUnavailable
+
+    try:
+        return _main(argv)
+    except OllamaUnavailable as error:
+        raise SystemExit(str(error)) from None
+
+
+def _main(argv: list[str] | None = None) -> int:
     os.environ.setdefault("OPENCV_LOG_LEVEL", "ERROR")
     args = _parser().parse_args(argv)
     if args.command == "init":

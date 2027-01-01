@@ -23,6 +23,7 @@ import json
 import os
 from pathlib import Path
 import re
+import urllib.error
 import urllib.request
 
 import numpy as np
@@ -42,6 +43,24 @@ NOBODY_RECENT_TEXT = "Je n'ai reconnu personne ces dernières minutes."
 _WHERE_AM_I = re.compile(r"\b(ou suis[- ]je|ou est[- ]ce que je suis|dans quelle piece suis[- ]je)\b")
 
 
+class OllamaUnavailable(RuntimeError):
+    """The local LLM cannot answer. The message says what to do about it."""
+
+
+def _open_ollama(request: urllib.request.Request, model: str):
+    try:
+        return urllib.request.urlopen(request, timeout=120)
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            raise OllamaUnavailable(f"modèle absent d'Ollama : lancer `ollama pull {model}`") from error
+        raise OllamaUnavailable(f"Ollama a répondu par l'erreur {error.code}") from error
+    except urllib.error.URLError as error:
+        raise OllamaUnavailable(
+            f"Ollama ne répond pas ({request.full_url}) : lancer `docker compose up -d ollama`, "
+            "ou indiquer son adresse dans MEMENTO_OLLAMA_URL"
+        ) from error
+
+
 def ollama_generate(model: str = DEFAULT_LLM_MODEL, *, base_url: str | None = None, max_tokens: int = 96) -> Callable[[list[dict]], str]:
     """Chat completion against a local Ollama server, deterministic settings."""
 
@@ -56,7 +75,7 @@ def ollama_generate(model: str = DEFAULT_LLM_MODEL, *, base_url: str | None = No
             "options": {"temperature": 0.0, "seed": 0, "num_predict": max_tokens},
         }
         request = urllib.request.Request(f"{base_url}/api/chat", json.dumps(payload).encode(), {"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=120) as response:
+        with _open_ollama(request, model) as response:
             return json.loads(response.read())["message"]["content"].strip()
 
     return generate
@@ -76,7 +95,7 @@ def ollama_generate_stream(model: str = DEFAULT_LLM_MODEL, *, base_url: str | No
             "options": {"temperature": 0.0, "seed": 0, "num_predict": max_tokens},
         }
         request = urllib.request.Request(f"{base_url}/api/chat", json.dumps(payload).encode(), {"Content-Type": "application/json"})
-        with urllib.request.urlopen(request, timeout=120) as response:
+        with _open_ollama(request, model) as response:
             for line in response:
                 if line.strip():
                     yield json.loads(line).get("message", {}).get("content", "")
