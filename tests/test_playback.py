@@ -1,5 +1,5 @@
-import struct
 from io import BytesIO
+import struct
 from time import sleep
 import wave
 

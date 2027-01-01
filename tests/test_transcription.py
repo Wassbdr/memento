@@ -1,5 +1,5 @@
-import sys
 from dataclasses import dataclass
+import sys
 
 from memento.audio import (
     AudioFrame,

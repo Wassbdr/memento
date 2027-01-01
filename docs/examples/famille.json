@@ -1,0 +1,23 @@
+{
+  "patient": {
+    "patient_id": "jeanne",
+    "display_name": "Jeanne Morel",
+    "preferred_name": "Jeanne",
+    "care_notes": ["Parler lentement, une idée par phrase."],
+    "anchors": ["Vous habitez votre maison, 4 impasse des Lilas à Brévigny."]
+  },
+  "people": [
+    {"person_id": "daughter", "name": "Hélène Morel", "relationship_to_patient": "sa fille", "notes": "Hélène téléphone tous les soirs à 19 heures.", "emotional_significance": 0.95},
+    {"person_id": "grandson", "name": "Lucas Morel", "relationship_to_patient": "son petit-fils", "notes": "Lucas vient le mercredi après l'école et joue aux dominos.", "emotional_significance": 0.9},
+    {"person_id": "aide", "name": "Nadia Benali", "relationship_to_patient": "son aide à domicile", "notes": "Nadia vient chaque matin à 9 heures.", "emotional_significance": 0.6}
+  ],
+  "places": [
+    {"place_id": "home", "name": "Maison impasse des Lilas", "category": "home", "notes": "Maison de plain-pied avec un jardin, à Brévigny."}
+  ],
+  "routines": [
+    {"routine_id": "morning_pills", "title": "Médicaments du matin", "schedule": "Tous les jours à 8:00", "description": "Jeanne prend un comprimé de Donépézil avec le petit-déjeuner.", "cue": "Le pilulier est sur la table de la cuisine.", "support_strategy": "Rappeler que le comprimé du jour est dans la case du pilulier.", "place_id": "home"}
+  ],
+  "episodes": [
+    {"episode_id": "garden_party", "title": "Le goûter au jardin", "narrative": "Hélène et Lucas ont organisé un goûter dans le jardin. Lucas a apporté une tarte aux pommes.", "happened_on": "2026-09-12", "people_ids": ["daughter", "grandson"], "place_id": "home", "emotions": [{"label": "joie", "valence": 0.9, "intensity": 0.8, "notes": ""}], "tags": ["famille"]}
+  ]
+}

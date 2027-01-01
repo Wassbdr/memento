@@ -1,19 +1,20 @@
-import json
 from dataclasses import replace
 from datetime import datetime
+import json
 
+from memory_fixtures import build_snapshot
 import pytest
 
 from memento.memory import (
     AffectiveState,
     EmotionalState,
-    JsonlTransactionLog,
     InMemoryGraphStore,
     InMemoryTransactionLog,
+    JsonlTransactionLog,
     LlamaIndexSemanticIndex,
-    MemoryEpisode,
     MemoryDocument,
     MemoryDocumentProjector,
+    MemoryEpisode,
     MemorySyncEngine,
     PatientProfile,
     PersonProfile,
@@ -21,8 +22,6 @@ from memento.memory import (
     SemanticSearchHit,
     build_memory_graph,
 )
-
-from memory_fixtures import build_snapshot
 
 
 def test_sync_engine_writes_graph_and_semantic_index_then_recalls_context() -> None:

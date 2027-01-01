@@ -1,6 +1,6 @@
-from memento.memory import LlamaIndexSemanticIndex, MemoryDocumentProjector
-
 from memory_fixtures import build_snapshot
+
+from memento.memory import LlamaIndexSemanticIndex, MemoryDocumentProjector
 
 
 def test_projector_builds_semantic_documents_for_all_memory_kinds() -> None:

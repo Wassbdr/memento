@@ -11,10 +11,10 @@ The synchronization logic now lives in smaller modules:
 from .graph_store import InMemoryGraphStore
 from .sync_engine import MemorySyncEngine
 from .sync_types import (
-    MemoryIntegrityIssue,
+    MemoryContextHit,
     MemoryIngestionIssue,
     MemoryIngestionReport,
-    MemoryContextHit,
+    MemoryIntegrityIssue,
     MemoryRecall,
     MemoryScoreBreakdown,
     MemorySyncReport,

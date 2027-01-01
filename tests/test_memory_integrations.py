@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from memory_fixtures import build_snapshot
+
+from memento.memory import ChromaSemanticIndex, LlamaIndexSemanticIndex, MemoryDocumentProjector, Neo4jGraphStore
 import memento.memory.integrations as integrations_module
 import memento.memory.semantic as semantic_module
-from memento.memory import ChromaSemanticIndex, LlamaIndexSemanticIndex, MemoryDocumentProjector, Neo4jGraphStore
-
-from memory_fixtures import build_snapshot
 
 
 class FakeCursor:
