@@ -5,6 +5,7 @@ description = "Prototype d'assistant vocal memoire pour patients atteints de la 
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [
+    "numba>=0.60",  # older releases do not install on Python 3.12, and a resolver can fall back to them
     "openai-whisper>=20250625",
     "pillow<12",
     "qwen-tts",
